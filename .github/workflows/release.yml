@@ -1,0 +1,97 @@
+name: Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm content:check
+      - name: Check release version
+        if: github.ref_type == 'tag'
+        run: |
+          $config = Get-Content apps/learner/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
+          if ($env:GITHUB_REF_NAME -ne "v$($config.version)") {
+            throw "The tag must match the Tauri version v$($config.version)."
+          }
+      - name: Build the Windows x64 installer
+        run: pnpm desktop:build --target x86_64-pc-windows-msvc --bundles nsis -- --locked
+      - name: Smoke test the installer and first launch
+        timeout-minutes: 5
+        run: |
+          $bundle = 'target/x86_64-pc-windows-msvc/release/bundle/nsis'
+          $installers = @(Get-ChildItem -LiteralPath $bundle -Filter '*-setup.exe' -File)
+          if ($installers.Count -ne 1) { throw 'Expected one Windows installer.' }
+          $installer = $installers[0]
+          $installDir = Join-Path $env:RUNNER_TEMP 'srpski-install'
+          $setup = Start-Process -FilePath $installer.FullName -ArgumentList @('/S', "/D=$installDir") -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Installer exited with code $($setup.ExitCode)." }
+
+          $binary = Join-Path $installDir 'srpski.exe'
+          $database = Join-Path $env:APPDATA 'app.srpski.learner/srpski.sqlite3'
+          $app = Start-Process -FilePath $binary -PassThru
+          try {
+            $ready = $false
+            for ($second = 0; $second -lt 30; $second++) {
+              Start-Sleep -Seconds 1
+              $app.Refresh()
+              if ($app.HasExited) { throw "Srpski quit during startup with code $($app.ExitCode)." }
+              if ($app.MainWindowHandle -ne [IntPtr]::Zero -and (Test-Path -LiteralPath $database)) {
+                $ready = $true
+                break
+              }
+            }
+            if (-not $ready) { throw 'Srpski did not open a window and initialize its database.' }
+          } finally {
+            if (-not $app.HasExited) { Stop-Process -Id $app.Id }
+          }
+
+          $output = Join-Path $env:RUNNER_TEMP 'srpski-windows-x64'
+          New-Item -ItemType Directory -Path $output | Out-Null
+          Copy-Item -LiteralPath $installer.FullName -Destination $output
+          Copy-Item -LiteralPath 'apps/learner/public/licenses/Inter-OFL.txt' -Destination $output
+          $hash = (Get-FileHash -LiteralPath $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $($installer.Name)" | Set-Content -LiteralPath (Join-Path $output 'SHA256SUMS.txt') -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: srpski-windows-x64
+          path: ${{ runner.temp }}/srpski-windows-x64/
+          if-no-files-found: error
+
+  draft-release:
+    if: github.ref_type == 'tag'
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: srpski-windows-x64
+          path: release-assets
+      - name: Attach the installer to a draft prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd release-assets && sha256sum --check SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" release-assets/* \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease \
+            --title "Srpski $GITHUB_REF_NAME beta" \
+            --notes 'Скачайте установщик для Windows x64 в разделе Assets. Установщик беты пока без цифровой подписи издателя.'

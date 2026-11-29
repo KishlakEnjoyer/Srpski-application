@@ -1,0 +1,21 @@
+{
+  "identifier": "learner",
+  "description": "Local learning storage and portable engine for the main window",
+  "windows": ["main"],
+  "permissions": [
+    "allow-load-snapshot",
+    "allow-commit-snapshot",
+    "allow-evaluate",
+    "allow-reschedule",
+    "allow-transcribe",
+    "allow-export-backup",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://translate.google.com/[?]sl=sr&tl=*&text=*&op=translate"
+        }
+      ]
+    }
+  ]
+}

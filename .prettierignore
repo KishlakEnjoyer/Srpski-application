@@ -1,0 +1,11 @@
+node_modules
+target
+dist
+dist-desktop
+gen
+wasm
+pnpm-lock.yaml
+Cargo.lock
+playwright-report
+test-results
+PROJECT_SPEC.md

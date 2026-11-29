@@ -1,0 +1,9 @@
+[package]
+name = "learning-core"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+unicode-normalization = "0.1"

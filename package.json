@@ -1,0 +1,39 @@
+{
+  "name": "srpski",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm wasm && pnpm --filter @srpski/learner dev",
+    "desktop": "pnpm --filter @srpski/learner tauri dev",
+    "desktop:build": "pnpm --filter @srpski/learner tauri build",
+    "wasm": "node tools/build-wasm.mjs",
+    "build": "pnpm wasm && pnpm --filter @srpski/learner build",
+    "preview": "pnpm --filter @srpski/learner preview",
+    "check:types": "pnpm wasm && tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "content:attach-image": "node tools/content-validator/attach-image.ts",
+    "content:google-audio": "node tools/content-validator/google-audio.ts",
+    "content:check": "node tools/content-validator/check.ts",
+    "test": "pnpm wasm && vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "fake-indexeddb": "6.2.8",
+    "prettier": "3.10.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}
