@@ -1,7 +1,9 @@
 import { useState } from "react";
-import type { Alphabet } from "@srpski/types";
+import type { Alphabet, PronunciationContrast } from "@srpski/types";
 import { Button } from "@srpski/ui";
 import { useTranslation } from "react-i18next";
+import { SerbianText, useLocale } from "./common";
+import { GooglePronunciationLink } from "./pronunciation";
 
 export type AlphabetScript = "cyrillic" | "latin";
 
@@ -69,5 +71,44 @@ export function AlphabetChart({ letters }: { letters: Alphabet["letters"] }) {
         ))}
       </ol>
     </div>
+  );
+}
+
+export function AlphabetPronunciation({
+  contrasts,
+}: {
+  contrasts: PronunciationContrast[];
+}) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  return (
+    <section
+      className="alphabet-pronunciation"
+      aria-labelledby="alphabet-pronunciation-title"
+    >
+      <h3 id="alphabet-pronunciation-title">{t("alphabetPronunciation")}</h3>
+      {contrasts.map(({ examples, note }) => (
+        <div className="sound-contrast" key={examples[0].letter.cyrillic}>
+          <ul role="list">
+            {examples.map(({ letter, word }) => (
+              <li key={letter.cyrillic}>
+                <div>
+                  <strong>
+                    <SerbianText value={letter} script="both" />
+                  </strong>
+                  <SerbianText value={word.sr} script="both" />
+                  <small>{word.translation[locale]}</small>
+                </div>
+                <GooglePronunciationLink
+                  text={word.sr.cyrillic}
+                  label={t("audioGoogleWord", { word: word.sr.cyrillic })}
+                />
+              </li>
+            ))}
+          </ul>
+          <p>{note[locale]}</p>
+        </div>
+      ))}
+    </section>
   );
 }

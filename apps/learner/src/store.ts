@@ -98,10 +98,16 @@ export function progressFor(
   data: Backup,
   lesson: Lesson,
 ): Progress | undefined {
+  // Version 2 adds pronunciation to the existing first block. Its steps and practice IDs still match version 1.
+  const compatibleVersion =
+    lesson.id === "lesson.alphabet" && lesson.version === 2
+      ? 1
+      : lesson.version;
   return data.progress.find(
     (p) =>
       p.lessonId === lesson.id &&
-      p.lessonVersion === lesson.version &&
+      (p.lessonVersion === lesson.version ||
+        p.lessonVersion === compatibleVersion) &&
       p.step < lesson.blocks.length,
   );
 }

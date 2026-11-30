@@ -15,12 +15,13 @@ import {
 } from "@srpski/types";
 import { pack } from "../content";
 import { resetLearning, updateSettings, useLearning } from "../store";
-import { ScreenTitle, useData } from "../components/common";
+import { ScreenTitle, SerbianText, useData } from "../components/common";
 import { AudioSpeed } from "../components/pronunciation";
 
 type Confirm = { type: "import"; backup: Backup } | { type: "reset" };
 
 const hasBundledAudio = pack.words.some(({ pronunciation }) => pronunciation);
+const scriptExample = { latin: "Zdravo!", cyrillic: "Здраво!" };
 
 export function SettingsPage({ onOpenGuide }: { onOpenGuide: () => void }) {
   const { t } = useTranslation();
@@ -118,25 +119,33 @@ export function SettingsPage({ onOpenGuide }: { onOpenGuide: () => void }) {
             </option>
           </select>
         </div>
-        <div className="setting-field">
-          <label htmlFor="setting-script">{t("script")}</label>
-          <select
-            id="setting-script"
-            value={settings.script}
-            disabled={pending}
-            onChange={(event) =>
-              void updateSettings({
-                script: scriptSchema.parse(event.target.value),
-              })
-            }
-          >
+        <fieldset className="script-setting" disabled={pending}>
+          <legend>{t("script")}</legend>
+          <div className="script-options">
             {scriptSchema.options.map((script) => (
-              <option key={script} value={script}>
-                {t(script)}
-              </option>
+              <label key={script} className="script-option">
+                <input
+                  type="radio"
+                  name="setting-script"
+                  value={script}
+                  checked={settings.script === script}
+                  aria-labelledby={`script-label-${script}`}
+                  aria-describedby={`script-example-${script}`}
+                  onChange={() => void updateSettings({ script })}
+                />
+                <span>
+                  <span id={`script-label-${script}`}>{t(script)}</span>
+                  <span
+                    id={`script-example-${script}`}
+                    className="script-example"
+                  >
+                    <SerbianText value={scriptExample} script={script} />
+                  </span>
+                </span>
+              </label>
             ))}
-          </select>
-        </div>
+          </div>
+        </fieldset>
         <div className="setting-field">
           <label htmlFor="setting-orthography">{t("orthography")}</label>
           <select

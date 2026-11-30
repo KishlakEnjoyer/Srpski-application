@@ -13,10 +13,14 @@ Verified the Mile dialogue catalog, correct and incorrect scene replies, transla
 
 Reproduced duplicate Mile prompts after grading in the macOS app and in Playwright WebKit. Verified a single prompt after an incorrect reply, retry and correct reply, the new prompt after continuing, and clearance on completion in the fixed macOS test build. The browser regression checks run on Chromium and WebKit.
 
+Verified starter v14 in all 32 production Playwright tests across Chromium and WebKit. At 320 px the alphabet check preserves a completed version 1 lesson from a backup, shows only the source script per question, scores both transcription directions and opens the next lesson from the primary results action. The Rust/WASM grader accepted all 103 authored solutions for the 60 revised items. The packaged Apple Silicon app opened the script picker, pronunciation guide in a completed lesson and the new alphabet check. Windows packaging of these changes awaits verification.
+
 Web offline mode requires a first successful load on HTTPS or localhost. Browser storage can be evicted. Google Translate playback requires an internet connection. The desktop app uses a local ad-hoc signature. Distribution with Developer ID signing and notarization remains open.
 
 Verified ZIP extraction in `Srpski_0.1.0_macos_arm64.zip`, the unchanged Apple Silicon executable and the signature of the unpacked app bundle.
 
-The Windows x64 NSIS installer `Srpski_0.1.0_x64-setup.exe` was cross-built on Apple Silicon. The installer archive passed integrity checks and its extracted x64 application matched the build, allowing for Tauri's NSIS bundle marker. The GitHub Actions Windows job includes an install and first-launch check. Running that check, verifying the Windows taskbar icon, and signing the installer remain open.
+The Windows x64 NSIS installer `Srpski_0.1.0_x64-setup.exe` was cross-built on Apple Silicon. The installer archive passed integrity checks and its extracted x64 application matched the build, allowing for Tauri's NSIS bundle marker. The GitHub-hosted Windows runner passed installation and first launch for the unsigned `v0.1.0` build and created a release draft. [Windows workflow run](https://github.com/KishlakEnjoyer/Srpski-application/actions/runs/46267367199)
+
+The local signed Windows build checks the application and installer signatures and timestamps before preparing release assets. A trusted signing certificate and clean Windows test machine are needed to verify the signed installer, installed application and uninstaller. The Windows taskbar icon still awaits a visual check.
 
 The Windows ICO includes 16, 24, 32, 48, 64 and 256 pixel variants. Linux, Intel macOS, Android and iOS builds await verification.

@@ -2,6 +2,8 @@
 
 The starter selection draws on the University of Novi Sad A1 syllabus for the two scripts and introductory communication, and on the Council of Europe descriptors for general beginner goals. The curriculum's explanation wording, exercises and translations were authored for this repository. No expert has reviewed them yet.
 
+Draga Zec’s study of Serbian affricates informs the softer and harder pronunciation pairs in the alphabet lesson. Sections 4.2 and 4.4–4.5 of Safari and Taghdimi’s phonological comparison inform the place-of-articulation descriptions and the palatal nasal and lateral examples. The app pairs selected Serbian words with original pronunciation notes and links to Google Translate playback. [Zec’s affricate study](https://doi.org/10.2298/JFI0359039Z) · [Safari and Taghdimi’s phonological comparison](https://doi.fil.bg.ac.rs/pdf/journals/analiff/2023-1/analiff-2023-35-1-8.pdf)
+
 Mile's home phrases use the same A1 syllabus for introductory communication topics and draw on a University of Belgrade student message for the attested expression “Samo napred!”. The remaining lines and translations were authored for the app.
 
 The A2–B2 syllabi guide topic selection for travel, everyday communication, relative clauses, professional correspondence, aspect, case use and the passive. Council of Europe descriptors inform the progression from finding specific details to interpreting conditions, qualifications and the writer’s position. The expanded lessons, passages, distractors and explanations are original material awaiting linguistic review.
@@ -19,6 +21,8 @@ The general course audit found a distinct B2 module in version 9 with five lesso
 | B2    |                     12 | Aspect, passive voice, conditionals, advanced forms, source comparison, argumentation and written summaries |
 
 The lesson checks and course final assess selected reading and form-use objectives. Guided writing uses self-review. Evidence for full B2 proficiency would also require listening, spoken interaction and independently reviewed productive work.
+
+Starter version 14 adds a new application task to every general-course lesson check. The script lessons use full-sentence transcription in both directions. The other checks use original scenarios for applying the taught forms, interpreting messages or selecting a response that preserves the original meaning.
 
 - [National Museum of Serbia · Miroslav Gospel](https://www.narodnimuzej.rs/dogadjaji/struchno-vo-ene-miroslavlevo-jevan-ele-5/)
 - [Serbian Academy of Sciences and Arts · Serbian lexicography from Vuk to the present](https://www.sanu.ac.rs/srpska-leksikografija-od-vuka-do-danas-2/)

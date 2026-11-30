@@ -92,6 +92,11 @@ const question = z.discriminatedUnion("type", [
   }),
 ]);
 const example = z.strictObject({ sr: serbian, translation: localized });
+const pronunciationExample = z.strictObject({ letter: serbian, word: example });
+const pronunciationContrast = z.strictObject({
+  examples: z.tuple([pronunciationExample, pronunciationExample]),
+  note: localized,
+});
 const milePhrase = metadata.extend(example.shape);
 const exercise = metadata.extend({
   level,
@@ -129,6 +134,7 @@ const block = z.discriminatedUnion("type", [
     title: localized,
     paragraphs: z.array(localized).min(1),
     examples: z.array(example),
+    pronunciationContrasts: z.array(pronunciationContrast).min(1).optional(),
     illustration: illustration.extend({ caption: localized }).optional(),
   }),
   alphabet,
@@ -624,6 +630,7 @@ export type CourseData = z.infer<typeof course>;
 export type Lesson = z.infer<typeof lesson>;
 export type Dialogue = z.infer<typeof dialogue>;
 export type Alphabet = z.infer<typeof alphabet>;
+export type PronunciationContrast = z.infer<typeof pronunciationContrast>;
 export type Illustration = z.infer<typeof illustration>;
 export type Exercise = z.infer<typeof exercise>;
 export type Question = z.infer<typeof question>;

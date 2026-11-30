@@ -2,7 +2,7 @@
   "manifest": {
     "id": "srpski.starter",
     "schemaVersion": 2,
-    "contentVersion": 13,
+    "contentVersion": 14,
     "license": "All rights reserved pending a licensing decision",
     "reviewStatus": "needs_review"
   },
@@ -115,13 +115,15 @@
     },
     {
       "id": "lesson.alphabet",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": [
         "source.novisad",
         "source.alphabet",
         "source.cyrillic-order",
-        "source.latin-order"
+        "source.latin-order",
+        "source.serbian-affricates",
+        "source.serbian-consonants"
       ],
       "prerequisites": ["lesson.history"],
       "title": {
@@ -133,8 +135,8 @@
         "en": "All 30 letters in Cyrillic and Latin, with uppercase, lowercase and first exercises."
       },
       "goal": {
-        "ru": "Узнавать буквы и находить их пары в другой письменности.",
-        "en": "Recognize letters and match them across scripts."
+        "ru": "Узнавать буквы в обеих письменностях и различать похожие звуки.",
+        "en": "Recognize letters in both scripts and distinguish similar sounds."
       },
       "minutes": 12,
       "blocks": [
@@ -187,6 +189,128 @@
               "translation": {
                 "ru": "дом",
                 "en": "house"
+              }
+            }
+          ],
+          "pronunciationContrasts": [
+            {
+              "examples": [
+                {
+                  "letter": {
+                    "latin": "Dž",
+                    "cyrillic": "Џ"
+                  },
+                  "word": {
+                    "sr": {
+                      "latin": "džep",
+                      "cyrillic": "џеп"
+                    },
+                    "translation": {
+                      "ru": "карман",
+                      "en": "pocket"
+                    }
+                  }
+                },
+                {
+                  "letter": {
+                    "latin": "Đ",
+                    "cyrillic": "Ђ"
+                  },
+                  "word": {
+                    "sr": {
+                      "latin": "đak",
+                      "cyrillic": "ђак"
+                    },
+                    "translation": {
+                      "ru": "ученик",
+                      "en": "pupil"
+                    }
+                  }
+                }
+              ],
+              "note": {
+                "ru": "Оба звука звонкие. Первый звучит твёрже, примерно как «дж». Для второго поднимите переднюю часть языка ближе к твёрдому нёбу. Получится более мягкий слитный звук.",
+                "en": "Both sounds are voiced. The first is roughly the j in jam. For the second, raise the front of your tongue toward the hard palate to make a softer single sound."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "letter": {
+                    "latin": "Č",
+                    "cyrillic": "Ч"
+                  },
+                  "word": {
+                    "sr": {
+                      "latin": "čaj",
+                      "cyrillic": "чај"
+                    },
+                    "translation": {
+                      "ru": "чай",
+                      "en": "tea"
+                    }
+                  }
+                },
+                {
+                  "letter": {
+                    "latin": "Ć",
+                    "cyrillic": "Ћ"
+                  },
+                  "word": {
+                    "sr": {
+                      "latin": "kuća",
+                      "cyrillic": "кућа"
+                    },
+                    "translation": {
+                      "ru": "дом",
+                      "en": "house"
+                    }
+                  }
+                }
+              ],
+              "note": {
+                "ru": "Это глухие звуки. Первый похож на более твёрдое «ч», второй ближе к мягкому русскому «ч». Произнесите их без голоса и сравните положение языка.",
+                "en": "These sounds are voiceless. The first is close to ch in chair. For the softer second sound, raise the front of your tongue toward the hard palate."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "letter": {
+                    "latin": "Lj",
+                    "cyrillic": "Љ"
+                  },
+                  "word": {
+                    "sr": {
+                      "latin": "ljudi",
+                      "cyrillic": "људи"
+                    },
+                    "translation": {
+                      "ru": "люди",
+                      "en": "people"
+                    }
+                  }
+                },
+                {
+                  "letter": {
+                    "latin": "Nj",
+                    "cyrillic": "Њ"
+                  },
+                  "word": {
+                    "sr": {
+                      "latin": "konj",
+                      "cyrillic": "коњ"
+                    },
+                    "translation": {
+                      "ru": "конь",
+                      "en": "horse"
+                    }
+                  }
+                }
+              ],
+              "note": {
+                "ru": "Они примерно соответствуют русским мягким «ль» и «нь». В латинице каждый звук записывается двумя знаками, а произносится слитно.",
+                "en": "Pronounce the first as a palatal l and the second roughly like the ny sound in canyon. Each spelling represents one consonant."
               }
             }
           ]
@@ -14466,53 +14590,35 @@
     },
     {
       "id": "assessment.a1-present-patterns.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A1",
       "difficulty": 2,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Vi ___ brzo. (pisati)",
-        "cyrillic": "Ви ___ брзо. (писати)"
+        "ru": "Используйте тот же глагол для Луки и Мины.",
+        "en": "Use the same verb for Luka and Mina."
       },
       "explanation": {
-        "ru": "Pišete употребляется с vi.",
-        "en": "Pišete goes with vi."
+        "ru": "Для двух людей, о которых говорят, нужна форма третьего лица множественного числа.",
+        "en": "Two people being spoken about take the third person plural."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "pišete",
-              "cyrillic": "пишете"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "pišem",
-              "cyrillic": "пишем"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "pišu",
-              "cyrillic": "пишу"
-            }
-          }
-        ],
-        "correct": "option.1"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["čitaju", "читају"]
       },
       "words": [],
       "rules": [],
-      "skills": ["a1-present-patterns"]
+      "skills": ["a1-present-patterns"],
+      "passage": {
+        "latin": "Ja čitam u vozu, a Luka i Mina ___ kod kuće.",
+        "cyrillic": "Ја читам у возу, а Лука и Мина ___ код куће."
+      }
     },
     {
       "id": "assessment.a1-present-patterns.2",
@@ -14694,53 +14800,44 @@
     },
     {
       "id": "assessment.a1-possessives.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A1",
       "difficulty": 2,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "To je ___ brat. (ti)",
-        "cyrillic": "То је ___ брат. (ти)"
+        "ru": "Собака принадлежит самой Ане. Вставьте возвратное притяжательное местоимение.",
+        "en": "The dog belongs to Ana herself. Supply the reflexive possessive in the right form."
       },
       "explanation": {
-        "ru": "С brat употребляется tvoj.",
-        "en": "Brat takes tvoj."
+        "ru": "Владелец совпадает с подлежащим. Форма согласуется с одушевлённым существительным мужского рода в винительном падеже.",
+        "en": "The owner is also the subject. Use the form agreeing with a masculine animate noun in the accusative."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "tvoja",
-              "cyrillic": "твоја"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "tvoj",
-              "cyrillic": "твој"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "tvoje",
-              "cyrillic": "твоје"
-            }
-          }
-        ],
-        "correct": "option.2"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": [
+          "svog",
+          "свог",
+          "svojeg",
+          "својег",
+          "svoga",
+          "свога",
+          "svojega",
+          "својега"
+        ]
       },
       "words": [],
       "rules": [],
-      "skills": ["a1-possessives"]
+      "skills": ["a1-possessives"],
+      "passage": {
+        "latin": "Ana ima psa. Ana šeta ___ psa.",
+        "cyrillic": "Ана има пса. Ана шета ___ пса."
+      }
     },
     {
       "id": "assessment.a1-possessives.2",
@@ -14929,80 +15026,67 @@
     },
     {
       "id": "assessment.a1-reflexive-routine.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A1",
       "difficulty": 2,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Pre doručka ___ spremam za posao.",
-        "cyrillic": "Пре доручка ___ спремам за посао."
+        "ru": "После мытья волос Ана одевается сама. Дополните второе действие.",
+        "en": "After washing her hair, Ana gets dressed. Complete the second action."
       },
       "explanation": {
-        "ru": "После обстоятельства pre doručka стоит se.",
-        "en": "Se follows the opening time phrase."
+        "ru": "При одевании самой себя нужна возвратная частица. В первой части есть прямое дополнение.",
+        "en": "Getting dressed takes the reflexive particle. The first action has a direct object."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "sam",
-              "cyrillic": "сам"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "se",
-              "cyrillic": "се"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "su",
-              "cyrillic": "су"
-            }
-          }
-        ],
-        "correct": "option.2"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["se", "се"]
       },
       "words": [],
       "rules": [],
-      "skills": ["a1-reflexive-routine"]
+      "skills": ["a1-reflexive-routine"],
+      "passage": {
+        "latin": "Ana pere kosu, a zatim ___ oblači.",
+        "cyrillic": "Ана пере косу, а затим ___ облачи."
+      }
     },
     {
       "id": "assessment.a1-reflexive-routine.2",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A1",
       "difficulty": 2,
       "instructions": {
-        "ru": "Верно ли утверждение?",
-        "en": "Is the statement true?"
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "ru": "В предложении «Perem ruke» слово ruke называет прямой объект.",
-        "en": "In “Perem ruke”, ruke names the direct object."
+        "ru": "Впишите «мою» в первом лице, чтобы назвать действие с прямым дополнением.",
+        "en": "Supply the first-person form of “wash” before its direct object."
       },
       "explanation": {
-        "ru": "Ruke называет то, что человек моет.",
-        "en": "Ruke names what the person washes."
+        "ru": "Во второй части предмет действия назван прямо. Здесь используется форма глагола без возвратной частицы.",
+        "en": "The second clause names the object directly. Use the verb form without the reflexive particle here."
       },
       "question": {
-        "type": "trueFalse",
-        "correct": "true"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["perem", "перем"]
       },
       "words": [],
       "rules": [],
-      "skills": ["a1-reflexive-routine"]
+      "skills": ["a1-reflexive-routine"],
+      "passage": {
+        "latin": "Prvo se spremam za posao, a zatim ___ ruke.",
+        "cyrillic": "Прво се спремам за посао, а затим ___ руке."
+      }
     },
     {
       "id": "exercise.a1-genitive-basics.1",
@@ -15134,53 +15218,35 @@
     },
     {
       "id": "assessment.a1-genitive-basics.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A1",
       "difficulty": 2,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Živim blizu ___. (park)",
-        "cyrillic": "Живим близу ___. (парк)"
+        "ru": "Скажите, что сегодня молока нет, изменив форму слова.",
+        "en": "Say there is no milk today by changing the form of the noun."
       },
       "explanation": {
-        "ru": "Blizu в этом выражении требует родительного parka.",
-        "en": "Blizu takes genitive parka here."
+        "ru": "После отрицательной формы со значением отсутствия нужен родительный падеж.",
+        "en": "The negative expression of absence takes the genitive."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "parkom",
-              "cyrillic": "парком"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "parka",
-              "cyrillic": "парка"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "parku",
-              "cyrillic": "парку"
-            }
-          }
-        ],
-        "correct": "option.2"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["mleka", "млека"]
       },
       "words": [],
       "rules": [],
-      "skills": ["a1-genitive-basics"]
+      "skills": ["a1-genitive-basics"],
+      "passage": {
+        "latin": "Juče je mleko bilo u frižideru. Danas nema ___.",
+        "cyrillic": "Јуче је млеко било у фрижидеру. Данас нема ___."
+      }
     },
     {
       "id": "assessment.a1-genitive-basics.2",
@@ -15366,103 +15432,67 @@
     },
     {
       "id": "assessment.a2-dative.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-a2"],
       "level": "A2",
       "difficulty": 3,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Auto ide prema ___. (most)",
-        "cyrillic": "Ауто иде према ___. (мост)"
+        "ru": "Вставьте короткое местоимение для обеих получательниц.",
+        "en": "Supply the short pronoun for both recipients."
       },
       "explanation": {
-        "ru": "Prema требует дательного mostu.",
-        "en": "Prema takes dative mostu."
+        "ru": "Дательный падеж указывает получателя. Здесь получателей двое, поэтому нужна форма множественного числа.",
+        "en": "The dative marks the recipient. There are two recipients, so use the plural form."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "mostom",
-              "cyrillic": "мостом"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "mosta",
-              "cyrillic": "моста"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "mostu",
-              "cyrillic": "мосту"
-            }
-          }
-        ],
-        "correct": "option.3"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["im", "им"]
       },
       "words": [],
       "rules": [],
-      "skills": ["a2-dative"]
+      "skills": ["a2-dative"],
+      "passage": {
+        "latin": "Mina i Ana čekaju potvrdu. Poslaću ___ poruku.",
+        "cyrillic": "Мина и Ана чекају потврду. Послаћу ___ поруку."
+      }
     },
     {
       "id": "assessment.a2-dative.2",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-a2"],
       "level": "A2",
       "difficulty": 3,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Deca su ovde. Dajem ___ knjige.",
-        "cyrillic": "Деца су овде. Дајем ___ књиге."
+        "ru": "Кому я отправляю адрес? Вставьте короткое местоимение вместо имени.",
+        "en": "Who is receiving the address? Use the short pronoun in place of the name."
       },
       "explanation": {
-        "ru": "Множественному «дети» соответствует im.",
-        "en": "Plural deca takes im."
+        "ru": "В первом предложении Ана — объект, во втором — получатель. Для получателя нужна короткая форма дательного падежа.",
+        "en": "In the first sentence Ana is the object. In the second, she is the recipient, so use the short dative form."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "mu",
-              "cyrillic": "му"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "im",
-              "cyrillic": "им"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "joj",
-              "cyrillic": "јој"
-            }
-          }
-        ],
-        "correct": "option.2"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["joj", "јој"]
       },
       "words": [],
       "rules": [],
-      "skills": ["a2-dative"]
+      "skills": ["a2-dative"],
+      "passage": {
+        "latin": "Vidim Anu na stanici. Šaljem ___ adresu.",
+        "cyrillic": "Видим Ану на станици. Шаљем ___ адресу."
+      }
     },
     {
       "id": "exercise.a2-instrumental.1",
@@ -15598,53 +15628,35 @@
     },
     {
       "id": "assessment.a2-instrumental.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-a2"],
       "level": "A2",
       "difficulty": 3,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Putujemo ___. (brod)",
-        "cyrillic": "Путујемо ___. (брод)"
+        "ru": "Замените трамвай автобусом. Впишите по-сербски «на автобусе» одним словом.",
+        "en": "Switch to the bus. Express “by bus” with one Serbian word."
       },
       "explanation": {
-        "ru": "Средство передвижения обозначено формой brodom.",
-        "en": "Brodom indicates the means of transport."
+        "ru": "Для средства передвижения нужен творительный падеж без предлога.",
+        "en": "A means of transport takes the instrumental without a preposition here."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "broda",
-              "cyrillic": "брода"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "brodom",
-              "cyrillic": "бродом"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "brodu",
-              "cyrillic": "броду"
-            }
-          }
-        ],
-        "correct": "option.2"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["autobusom", "аутобусом"]
       },
       "words": [],
       "rules": [],
-      "skills": ["a2-instrumental"]
+      "skills": ["a2-instrumental"],
+      "passage": {
+        "latin": "Tramvaj sada ne ide. Putujemo ___.",
+        "cyrillic": "Трамвај сада не иде. Путујемо ___."
+      }
     },
     {
       "id": "assessment.a2-instrumental.2",
@@ -15808,22 +15820,22 @@
     },
     {
       "id": "assessment.a2-dates-deadlines.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-a2"],
       "level": "A2",
       "difficulty": 3,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "latin": "Otvaranje je trećeg ___. (jun)",
-        "cyrillic": "Отварање је трећег ___. (јун)"
+        "ru": "Какую запись сделаете в календаре, чтобы успеть подать заявку и явиться на встречу?",
+        "en": "Which calendar entry lets you submit the application on time and attend the interview?"
       },
       "explanation": {
-        "ru": "Название месяца в дате имеет форму juna.",
-        "en": "The month is juna in this date."
+        "ru": "Заявку надо отправить до четверга в полдень. Встреча назначена на следующий день.",
+        "en": "The application is due by noon Thursday. The interview is the following day."
       },
       "question": {
         "type": "singleChoice",
@@ -15831,30 +15843,34 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "junu",
-              "cyrillic": "јуну"
+              "ru": "Четверг, 12:30 — отправить заявку. Пятница, 10:00 — встреча.",
+              "en": "Thursday, 12:30 — submit. Friday, 10:00 — interview."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "junom",
-              "cyrillic": "јуном"
+              "ru": "Четверг, 11:30 — отправить заявку. Пятница, 10:00 — встреча.",
+              "en": "Thursday, 11:30 — submit. Friday, 10:00 — interview."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "juna",
-              "cyrillic": "јуна"
+              "ru": "Пятница, 09:00 — отправить заявку. Пятница, 10:00 — встреча.",
+              "en": "Friday, 09:00 — submit. Friday, 10:00 — interview."
             }
           }
         ],
-        "correct": "option.3"
+        "correct": "option.2"
       },
       "words": [],
       "rules": [],
-      "skills": ["a2-dates-deadlines"]
+      "skills": ["a2-dates-deadlines"],
+      "passage": {
+        "latin": "Pošaljite prijavu do četvrtka u 12. Razgovor je u petak u 10.",
+        "cyrillic": "Пошаљите пријаву до четвртка у 12. Разговор је у петак у 10."
+      }
     },
     {
       "id": "assessment.a2-dates-deadlines.2",
@@ -16062,22 +16078,22 @@
     },
     {
       "id": "assessment.a2-purpose-conditions.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-a2"],
       "level": "A2",
       "difficulty": 3,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "latin": "Ponesi kišobran ___ pada kiša. (razlog)",
-        "cyrillic": "Понеси кишобран ___ пада киша. (разлог)"
+        "ru": "Улица открыта. Зачем всё равно взять карту?",
+        "en": "The street is open. Why should you still take the map?"
       },
       "explanation": {
-        "ru": "Jer вводит причину: идёт дождь.",
-        "en": "Jer supplies the reason: it is raining."
+        "ru": "Карта нужна с определённой целью. Запасной путь через парк зависит от условия и не меняет цель.",
+        "en": "The map has a purpose of its own. Taking the route through the park depends on the condition and does not change that purpose."
       },
       "question": {
         "type": "singleChoice",
@@ -16085,30 +16101,34 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "da",
-              "cyrillic": "да"
+              "ru": "Чтобы не заблудиться.",
+              "en": "To avoid getting lost."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "jer",
-              "cyrillic": "јер"
+              "ru": "Потому что улицу уже закрыли.",
+              "en": "Because the street is already closed."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "dok",
-              "cyrillic": "док"
+              "ru": "Чтобы узнать, во сколько закрывается парк.",
+              "en": "To find out when the park closes."
             }
           }
         ],
-        "correct": "option.2"
+        "correct": "option.1"
       },
       "words": [],
       "rules": [],
-      "skills": ["a2-purpose-conditions"]
+      "skills": ["a2-purpose-conditions"],
+      "passage": {
+        "latin": "Ako zatvore ulicu, idemo preko parka. Nosimo mapu da ne zalutamo.",
+        "cyrillic": "Ако затворе улицу, идемо преко парка. Носимо мапу да не залутамо."
+      }
     },
     {
       "id": "assessment.a2-purpose-conditions.2",
@@ -16320,22 +16340,22 @@
     },
     {
       "id": "assessment.b1-narrative-aspect.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b1"],
       "level": "B1",
       "difficulty": 4,
       "instructions": {
-        "ru": "Прочитай отрывок и ответь на вопрос.",
-        "en": "Read the passage and answer the question."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Почему говорящая села на следующий трамвай?",
-        "en": "Why did the speaker take the next tram?"
+        "ru": "Какой рассказ сохранит порядок событий, если пересказать его другу?",
+        "en": "Which retelling keeps the original sequence of events?"
       },
       "explanation": {
-        "ru": "Первый трамвай прошёл, пока она проверяла адрес.",
-        "en": "The first tram passed while she checked the address."
+        "ru": "Поиск служит фоном, отправление — отдельное событие. Билет нашёлся позже.",
+        "en": "The search is the background action. The train departs during it and the ticket is found later."
       },
       "question": {
         "type": "singleChoice",
@@ -16343,34 +16363,34 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Prvi je prošao dok je proveravala adresu.",
-              "cyrillic": "Први је прошао док је проверавала адресу."
+              "ru": "Лука нашёл билет до того, как поезд тронулся.",
+              "en": "Luka found his ticket before the train moved."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Adresa sastanka je promenjena.",
-              "cyrillic": "Адреса састанка је промењена."
+              "ru": "Поезд тронулся, пока Лука ещё искал билет.",
+              "en": "The train pulled away while Luka was still looking for his ticket."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Ušla je u pogrešan tramvaj.",
-              "cyrillic": "Ушла је у погрешан трамвај."
+              "ru": "Лука начал искать билет после того, как сел в поезд.",
+              "en": "Luka began looking for his ticket after he boarded."
             }
           }
         ],
-        "correct": "option.1"
-      },
-      "passage": {
-        "latin": "Dok sam proveravala adresu, tramvaj je prošao. Sačekala sam sledeći tramvaj i zakasnila na sastanak.",
-        "cyrillic": "Док сам проверавала адресу, трамвај је прошао. Сачекала сам следећи трамвај и закаснила на састанак."
+        "correct": "option.2"
       },
       "words": [],
       "rules": [],
-      "skills": ["b1-narrative-aspect"]
+      "skills": ["b1-narrative-aspect"],
+      "passage": {
+        "latin": "Dok je Luka tražio kartu u torbi, voz je krenuo. Na kraju je kartu našao tek na peronu.",
+        "cyrillic": "Док је Лука тражио карту у торби, воз је кренуо. На крају је карту нашао тек на перону."
+      }
     },
     {
       "id": "assessment.b1-narrative-aspect.2",
@@ -16556,53 +16576,40 @@
     },
     {
       "id": "assessment.b1-relative-details.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b1"],
       "level": "B1",
       "difficulty": 4,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Koleginica s ___ sam razgovarao vodi kurs.",
-        "cyrillic": "Колегиница с ___ сам разговарао води курс."
+        "ru": "Объедините сведения «предложение пришло» и «мы говорили о предложении». Дополните относительную часть после предлога.",
+        "en": "Combine “the proposal arrived” and “we talked about the proposal”. Complete the relative clause after the preposition."
       },
       "explanation": {
-        "ru": "S требует творительного kojom.",
-        "en": "S takes the instrumental kojom."
+        "ru": "Предлог требует местного падежа. Вспомогательный глагол ставится после относительного местоимения.",
+        "en": "The preposition requires the locative. Put the auxiliary after the relative pronoun."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "koju",
-              "cyrillic": "коју"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "kojom",
-              "cyrillic": "којом"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "kojoj",
-              "cyrillic": "којој"
-            }
-          }
-        ],
-        "correct": "option.2"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": [
+          "kojem smo razgovarali",
+          "којем смо разговарали",
+          "kom smo razgovarali",
+          "ком смо разговарали"
+        ]
       },
       "words": [],
       "rules": [],
-      "skills": ["b1-relative-details"]
+      "skills": ["b1-relative-details"],
+      "passage": {
+        "latin": "Stigao je predlog o ___.",
+        "cyrillic": "Стигао је предлог о ___."
+      }
     },
     {
       "id": "assessment.b1-relative-details.2",
@@ -16810,22 +16817,22 @@
     },
     {
       "id": "assessment.b1-degree-and-certainty.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b1"],
       "level": "B1",
       "difficulty": 4,
       "instructions": {
-        "ru": "Прочитай отрывок и ответь на вопрос.",
-        "en": "Read the passage and answer the question."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Что известно о задержке?",
-        "en": "What is known about the delay?"
+        "ru": "Коллега хочет застать Мину завтра. Как передать информацию без лишней уверенности?",
+        "en": "A colleague wants to catch Mina tomorrow. How can you pass on the information without overstating it?"
       },
       "explanation": {
-        "ru": "Verovatno и отсутствие подтверждения оставляют возможность открытой.",
-        "en": "Verovatno and the lack of confirmation leave the possibility open."
+        "ru": "Частота привычного действия и уверенность по поводу завтрашнего дня выражают разные вещи. В пересказе важно сохранить обе.",
+        "en": "The frequency of the habit and the certainty about tomorrow express different things. A retelling should preserve both."
       },
       "question": {
         "type": "singleChoice",
@@ -16833,53 +16840,53 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Kašnjenje je potvrđeno.",
-              "cyrillic": "Кашњење је потврђено."
+              "ru": "Мина точно придёт и обычно работает в офисе.",
+              "en": "Mina is definitely coming and usually works on site."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Kašnjenje je moguće, ali nije potvrđeno.",
-              "cyrillic": "Кашњење је могуће, али није потврђено."
+              "ru": "Мина обычно работает дома. Завтра, скорее всего, придёт, но это ещё не точно.",
+              "en": "Mina usually works at home. She will probably come in tomorrow, but it is not confirmed."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Voz neće kasniti.",
-              "cyrillic": "Воз неће каснити."
+              "ru": "Мина никогда не ходит в офис.",
+              "en": "Mina never comes to the office."
             }
           }
         ],
         "correct": "option.2"
       },
-      "passage": {
-        "latin": "Voz će verovatno kasniti deset minuta. Još nemamo potvrdu.",
-        "cyrillic": "Воз ће вероватно каснити десет минута. Још немамо потврду."
-      },
       "words": [],
       "rules": [],
-      "skills": ["b1-degree-and-certainty"]
+      "skills": ["b1-degree-and-certainty"],
+      "passage": {
+        "latin": "Mina uglavnom radi od kuće. Sutra će verovatno doći u kancelariju, ali još nije sigurna.",
+        "cyrillic": "Мина углавном ради од куће. Сутра ће вероватно доћи у канцеларију, али још није сигурна."
+      }
     },
     {
       "id": "assessment.b1-degree-and-certainty.2",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b1"],
       "level": "B1",
       "difficulty": 4,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Какая фраза означает «редко», а не «иногда»?",
-        "en": "Which word means “rarely” rather than “sometimes”?"
+        "ru": "Что можно сказать о поездках Николы в дождь?",
+        "en": "What can you say about Nikola’s travel when it rains?"
       },
       "explanation": {
-        "ru": "Retko значит «редко».",
-        "en": "Retko means “rarely”."
+        "ru": "В дождливые дни автобус — один из вариантов, судя по наречию частоты.",
+        "en": "The frequency adverb makes the bus one of his options on rainy days."
       },
       "question": {
         "type": "singleChoice",
@@ -16887,30 +16894,34 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "često",
-              "cyrillic": "често"
+              "ru": "В дождь он всегда едет на автобусе.",
+              "en": "He always takes the bus in the rain."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "uvek",
-              "cyrillic": "увек"
+              "ru": "В дождь он иногда едет на автобусе.",
+              "en": "He sometimes takes the bus in the rain."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "retko",
-              "cyrillic": "ретко"
+              "ru": "В дождь он всегда ездит на велосипеде.",
+              "en": "He always cycles in the rain."
             }
           }
         ],
-        "correct": "option.3"
+        "correct": "option.2"
       },
       "words": [],
       "rules": [],
-      "skills": ["b1-degree-and-certainty"]
+      "skills": ["b1-degree-and-certainty"],
+      "passage": {
+        "latin": "Nikola ide biciklom skoro svaki dan. Kad pada kiša, ponekad ide autobusom.",
+        "cyrillic": "Никола иде бициклом скоро сваки дан. Кад пада киша, понекад иде аутобусом."
+      }
     },
     {
       "id": "exercise.b1-formal-phone.1",
@@ -17112,22 +17123,22 @@
     },
     {
       "id": "assessment.b1-formal-phone.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b1"],
       "level": "B1",
       "difficulty": 4,
       "instructions": {
-        "ru": "Прочитай отрывок и ответь на вопрос.",
-        "en": "Read the passage and answer the question."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Что ещё нужно сообщить?",
-        "en": "What still needs to be communicated?"
+        "ru": "Как переспросить по телефону, чтобы подтвердить новое время и прежний день?",
+        "en": "How do you confirm the new time and unchanged day on the phone?"
       },
       "explanation": {
-        "ru": "День и время подтверждены; номер комнаты сообщат завтра.",
-        "en": "The date and time are confirmed. The room number will come tomorrow."
+        "ru": "Четверг остаётся в расписании, а прежнее время заменено на одиннадцать.",
+        "en": "The day stays Thursday, and eleven replaces the original time."
       },
       "question": {
         "type": "singleChoice",
@@ -17135,53 +17146,53 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Dan razgovora.",
-              "cyrillic": "Дан разговора."
+              "latin": "Da li sam dobro razumeo da je termin u petak u 11?",
+              "cyrillic": "Да ли сам добро разумео да је термин у петак у 11?"
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Vreme razgovora.",
-              "cyrillic": "Време разговора."
+              "latin": "Da li sam dobro razumeo da je termin u četvrtak u 10?",
+              "cyrillic": "Да ли сам добро разумео да је термин у четвртак у 10?"
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Broj sobe.",
-              "cyrillic": "Број собе."
+              "latin": "Da li sam dobro razumeo da je termin u četvrtak u 11?",
+              "cyrillic": "Да ли сам добро разумео да је термин у четвртак у 11?"
             }
           }
         ],
         "correct": "option.3"
       },
-      "passage": {
-        "latin": "Sreda u deset odgovara. Potvrđujem termin. Broj sobe ću vam javiti sutra.",
-        "cyrillic": "Среда у десет одговара. Потврђујем термин. Број собе ћу вам јавити сутра."
-      },
       "words": [],
       "rules": [],
-      "skills": ["b1-formal-phone"]
+      "skills": ["b1-formal-phone"],
+      "passage": {
+        "latin": "Termin ostaje u četvrtak, ali počinje u 11 umesto u 10.",
+        "cyrillic": "Термин остаје у четвртак, али почиње у 11 уместо у 10."
+      }
     },
     {
       "id": "assessment.b1-formal-phone.2",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b1"],
       "level": "B1",
       "difficulty": 4,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Как вежливо представиться перед вопросом?",
-        "en": "How can you identify yourself politely before asking a question?"
+        "ru": "Вы подали заявку. Как завершить разговор, чтобы с вами смогли связаться?",
+        "en": "You submitted the application. How do you make sure they can reach you?"
       },
       "explanation": {
-        "ru": "Вторая реплика называет себя и тему звонка.",
-        "en": "The second line gives the caller’s name and purpose."
+        "ru": "Собеседник уже получил заявку. Нужное уточнение касается канала связи.",
+        "en": "The caller already received the application. The point to clarify is how they can reach you."
       },
       "question": {
         "type": "singleChoice",
@@ -17189,30 +17200,34 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Odgovorite mi odmah.",
-              "cyrillic": "Одговорите ми одмах."
+              "latin": "Mogu sada da vam izdiktiram svoj broj. Da li vam odgovara?",
+              "cyrillic": "Могу сада да вам издиктирам свој број. Да ли вам одговара?"
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Dobar dan, ovde Ana Petrović. Imam pitanje o razgovoru.",
-              "cyrillic": "Добар дан, овде Ана Петровић. Имам питање о разговору."
+              "latin": "Još nisam poslao prijavu. Doviđenja.",
+              "cyrillic": "Још нисам послао пријаву. Довиђења."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Možda ću doći.",
-              "cyrillic": "Можда ћу доћи."
+              "latin": "Hvala, već sam rezervisao drugi termin.",
+              "cyrillic": "Хвала, већ сам резервисао други термин."
             }
           }
         ],
-        "correct": "option.2"
+        "correct": "option.1"
       },
       "words": [],
       "rules": [],
-      "skills": ["b1-formal-phone"]
+      "skills": ["b1-formal-phone"],
+      "passage": {
+        "latin": "Zovem iz biblioteke. Vidim da ste poslali prijavu, ali ne vidim vaš broj telefona.",
+        "cyrillic": "Зовем из библиотеке. Видим да сте послали пријаву, али не видим ваш број телефона."
+      }
     },
     {
       "id": "exercise.b2-verbal-adverbs.1",
@@ -17366,22 +17381,22 @@
     },
     {
       "id": "assessment.b2-verbal-adverbs.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "latin": "___ dokument, Marko je izašao iz kancelarije. (najpre je potpisao)",
-        "cyrillic": "___ документ, Марко је изашао из канцеларије. (најпре је потписао)"
+        "ru": "Объедините действия, сохранив одного исполнителя и последовательность.",
+        "en": "Combine the actions while keeping their actor and sequence."
       },
       "explanation": {
-        "ru": "Potpisavši обозначает подпись, поставленную до выхода.",
-        "en": "Potpisavši marks signing before leaving."
+        "ru": "Проверка завершилась ещё до отправки. Выбранная форма сохраняет этот порядок и общего исполнителя.",
+        "en": "The check finished before sending. The selected form preserves the sequence and the shared actor."
       },
       "question": {
         "type": "singleChoice",
@@ -17389,30 +17404,34 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Potpisujući",
-              "cyrillic": "Потписујући"
+              "latin": "Proverivši podatke, Mina je poslala izveštaj.",
+              "cyrillic": "Проверивши податке, Мина је послала извештај."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Potpisavši",
-              "cyrillic": "Потписавши"
+              "latin": "Proveravajući podatke, Mina je poslala izveštaj.",
+              "cyrillic": "Проверавајући податке, Мина је послала извештај."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Potpisan",
-              "cyrillic": "Потписан"
+              "latin": "Poslavši izveštaj, Mina je proverila podatke.",
+              "cyrillic": "Пославши извештај, Мина је проверила податке."
             }
           }
         ],
-        "correct": "option.2"
+        "correct": "option.1"
       },
       "words": [],
       "rules": [],
-      "skills": ["b2-verbal-adverbs"]
+      "skills": ["b2-verbal-adverbs"],
+      "passage": {
+        "latin": "Mina je prvo proverila podatke. Zatim je poslala izveštaj.",
+        "cyrillic": "Мина је прво проверила податке. Затим је послала извештај."
+      }
     },
     {
       "id": "assessment.b2-verbal-adverbs.2",
@@ -17594,53 +17613,40 @@
     },
     {
       "id": "assessment.b2-borrowed-nouns.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Na ___ je govorio o poslu. (intervju)",
-        "cyrillic": "На ___ је говорио о послу. (интервју)"
+        "ru": "Укажите, что сравните записи после этого интервью. Вставьте существительное и указательное слово.",
+        "en": "Say you will compare notes after this interview. Supply the noun and demonstrative."
       },
       "explanation": {
-        "ru": "Локатив от intervju — intervjuu.",
-        "en": "Intervjuu is the locative of intervju."
+        "ru": "Предлог требует родительного падежа. Падежное окончание получают и заимствованное существительное, и указательная форма.",
+        "en": "The preposition takes the genitive. Both the borrowed noun and the demonstrative take a case ending."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "intervjua",
-              "cyrillic": "интервјуа"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "intervjuom",
-              "cyrillic": "интервјуом"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "intervjuu",
-              "cyrillic": "интервјуу"
-            }
-          }
-        ],
-        "correct": "option.3"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": [
+          "ovog intervjua",
+          "овог интервјуа",
+          "ovoga intervjua",
+          "овога интервјуа"
+        ]
       },
       "words": [],
       "rules": [],
-      "skills": ["b2-borrowed-nouns"]
+      "skills": ["b2-borrowed-nouns"],
+      "passage": {
+        "latin": "Ovaj intervju traje kratko. Beleške ćemo uporediti posle ___.",
+        "cyrillic": "Овај интервју траје кратко. Белешке ћемо упоредити после ___."
+      }
     },
     {
       "id": "assessment.b2-borrowed-nouns.2",
@@ -17826,72 +17832,59 @@
     },
     {
       "id": "assessment.b2-reported-speech.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Pitao sam je ___ se nalazi stanica. (mesto)",
-        "cyrillic": "Питао сам је ___ се налази станица. (место)"
+        "ru": "Передайте общий вопрос косвенной речью. Используйте те же слова и сохраните смысл.",
+        "en": "Report the yes-or-no question indirectly. Reuse the original words and preserve the meaning."
       },
       "explanation": {
-        "ru": "Gde сохраняет вопрос о месте.",
-        "en": "Gde preserves the question about location."
+        "ru": "Вопрос без вопросительного слова сохраняет показатель вопроса. Действующее лицо остаётся Марко.",
+        "en": "A yes-or-no question retains a question marker in reported speech. Marko remains the subject."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "kada",
-              "cyrillic": "када"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "ko",
-              "cyrillic": "ко"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "gde",
-              "cyrillic": "где"
-            }
-          }
-        ],
-        "correct": "option.3"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": [
+          "da li Marko ima kartu",
+          "да ли Марко има карту",
+          "ima li Marko kartu",
+          "има ли Марко карту"
+        ]
       },
       "words": [],
       "rules": [],
-      "skills": ["b2-reported-speech"]
+      "skills": ["b2-reported-speech"],
+      "passage": {
+        "latin": "Na sastanku je Mila pitala: „Da li Marko ima kartu?” Prenela sam kolegi da je Mila pitala ___.",
+        "cyrillic": "На састанку је Мила питала: „Да ли Марко има карту?” Пренела сам колеги да је Мила питала ___."
+      }
     },
     {
       "id": "assessment.b2-reported-speech.2",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Как пересказать реплику Петра «Imam kartu»?",
-        "en": "How do you report Petar’s “Imam kartu”?"
+        "ru": "Как сообщить коллегам слова Мины, сохранив степень уверенности?",
+        "en": "How can you report Mina’s words to colleagues without changing the degree of certainty?"
       },
       "explanation": {
-        "ru": "Ima — форма третьего лица, относящаяся к Петру.",
-        "en": "Ima is the third-person form referring to Petar."
+        "ru": "При пересказе меняется лицо говорящего. Возможность завершить работу в пятницу остаётся предположением.",
+        "en": "In reported speech the person changes. Finishing on Friday remains a possibility."
       },
       "question": {
         "type": "singleChoice",
@@ -17899,22 +17892,22 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Petar je rekao da imam kartu.",
-              "cyrillic": "Петар је рекао да имам карту."
+              "latin": "Mina je rekla da će sigurno završiti u petak.",
+              "cyrillic": "Мина је рекла да ће сигурно завршити у петак."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Petar je rekao da ima kartu.",
-              "cyrillic": "Петар је рекао да има карту."
+              "latin": "Mina je rekla da će možda završiti u petak.",
+              "cyrillic": "Мина је рекла да ће можда завршити у петак."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Petar je pitao gde je karta.",
-              "cyrillic": "Петар је питао где је карта."
+              "latin": "Mina je rekla da su završili pre petka.",
+              "cyrillic": "Мина је рекла да су завршили пре петка."
             }
           }
         ],
@@ -17922,7 +17915,11 @@
       },
       "words": [],
       "rules": [],
-      "skills": ["b2-reported-speech"]
+      "skills": ["b2-reported-speech"],
+      "passage": {
+        "latin": "„Možda ćemo završiti u petak”, rekla je Mina.",
+        "cyrillic": "„Можда ћемо завршити у петак”, рекла је Мина."
+      }
     },
     {
       "id": "exercise.b2-formal-register.1",
@@ -18080,22 +18077,22 @@
     },
     {
       "id": "assessment.b2-formal-register.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Какая формулировка признаёт неудобство, но ничего лишнего не обещает?",
-        "en": "Which line acknowledges inconvenience without making an unsupported promise?"
+        "ru": "У вас есть предварительное окно во вторник, но его надо согласовать. Как ответить?",
+        "en": "There may be a slot on Tuesday, but you need to get it approved. How do you reply?"
       },
       "explanation": {
-        "ru": "Автор обещает только проверить время, а не результат проверки.",
-        "en": "The writer promises to check, without claiming the outcome."
+        "ru": "Ответ вежливо признаёт запрос и обещает проверить возможность. Он не выдаёт предварительное окно за подтверждённую запись.",
+        "en": "The reply acknowledges the request and promises to check availability. It avoids presenting a tentative opening as a confirmed appointment."
       },
       "question": {
         "type": "singleChoice",
@@ -18103,30 +18100,34 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Sigurno ćemo rešiti sve danas.",
-              "cyrillic": "Сигурно ћемо решити све данас."
+              "latin": "Razumem. Proveriću da li je termin u utorak slobodan i javiti vam.",
+              "cyrillic": "Разумем. Проверићу да ли је термин у уторак слободан и јавити вам."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Razumem da je promena nezgodna i proveriću novi termin.",
-              "cyrillic": "Разумем да је промена незгодна и проверићу нови термин."
+              "latin": "Potvrđujem termin u utorak. Dođite bez najave.",
+              "cyrillic": "Потврђујем термин у уторак. Дођите без најаве."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Potvrđeno je sve što tražite.",
-              "cyrillic": "Потврђено је све што тражите."
+              "latin": "Utorak sigurno otpada. Ne mogu ništa da uradim.",
+              "cyrillic": "Уторак сигурно отпада. Не могу ништа да урадим."
             }
           }
         ],
-        "correct": "option.2"
+        "correct": "option.1"
       },
       "words": [],
       "rules": [],
-      "skills": ["b2-formal-register"]
+      "skills": ["b2-formal-register"],
+      "passage": {
+        "latin": "Poštovani, u petak ne mogu da dođem. Da li je dostupan neki termin sledeće nedelje?",
+        "cyrillic": "Поштовани, у петак не могу да дођем. Да ли је доступан неки термин следеће недеље?"
+      }
     },
     {
       "id": "assessment.b2-formal-register.2",
@@ -18349,22 +18350,22 @@
     },
     {
       "id": "assessment.b2-comparing-sources.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Прочитай отрывок и ответь на вопрос.",
-        "en": "Read the passage and answer the question."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Какой вывод поддерживают оба текста?",
-        "en": "Which conclusion do both texts support?"
+        "ru": "Как свести оба источника в одно нейтральное предложение?",
+        "en": "How can you combine both sources in one neutral sentence?"
       },
       "explanation": {
-        "ru": "Ни новый маршрут, ни скидка не выделены как единственная причина.",
-        "en": "Neither the new route nor the discount is isolated as the sole cause."
+        "ru": "Источники согласны по поводу изменения числа велосипедистов. Причину они связывают с разными обстоятельствами.",
+        "en": "The sources agree that the number of cyclists increased. They associate the change with different circumstances."
       },
       "question": {
         "type": "singleChoice",
@@ -18372,53 +18373,53 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Nova linija je sigurno povećala broj svakodnevnih putovanja.",
-              "cyrillic": "Нова линија је сигурно повећала број свакодневних путовања."
+              "ru": "Оба источника доказывают, что причина роста — стойки для велосипедов.",
+              "en": "Both sources prove the bike racks caused the increase."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Prodaja je porasla, a njen uzrok još nije izdvojen.",
-              "cyrillic": "Продаја је порасла, а њен узрок још није издвојен."
+              "ru": "Оба отмечают рост, но указывают на разные возможные объяснения.",
+              "en": "Both report an increase but point to different possible explanations."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Snižena cena nije uticala na prodaju.",
-              "cyrillic": "Снижена цена није утицала на продају."
+              "ru": "Школа и родители расходятся в том, выросло ли число велосипедистов.",
+              "en": "The school and parents disagree on whether cycling increased."
             }
           }
         ],
         "correct": "option.2"
       },
-      "passage": {
-        "latin": "Prvi izvor: U centru je posle uvođenja nove linije prodato više mesečnih karata. Autori navode da je porast možda posledica boljih veza.\n\nDrugi izvor: U istom periodu karte su bile snižene. Broj prodatih karata ne pokazuje koliko su putnici češće koristili novu liniju.",
-        "cyrillic": "Први извор: У центру је после увођења нове линије продато више месечних карата. Аутори наводе да је пораст можда последица бољих веза.\n\nДруги извор: У истом периоду карте су биле снижене. Број продатих карата не показује колико су путници чешће користили нову линију."
-      },
       "words": [],
       "rules": [],
-      "skills": ["b2-comparing-sources"]
+      "skills": ["b2-comparing-sources"],
+      "passage": {
+        "latin": "Izveštaj škole: više učenika dolazi biciklom otkad postoje stalci. Anketa roditelja: broj biciklista jeste porastao, ali anketirani najčešće navode bezbedniju stazu.",
+        "cyrillic": "Извештај школе: више ученика долази бициклом откад постоје сталци. Анкета родитеља: број бициклиста јесте порастао, али анкетирани најчешће наводе безбеднију стазу."
+      }
     },
     {
       "id": "assessment.b2-comparing-sources.2",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Как нейтрально обозначить разногласие между источниками?",
-        "en": "Which line describes a disagreement between sources neutrally?"
+        "ru": "Знакомый спрашивает, заплатит ли семья за вход. Как ответить с учётом обоих объявлений?",
+        "en": "A friend asks whether their family will pay admission. How can you answer using both notices?"
       },
       "explanation": {
-        "ru": "Реплика разделяет общий факт и разные объяснения.",
-        "en": "The line separates a shared observation and different explanations."
+        "ru": "День совпадает, но объявления расходятся в возрастном условии. Для взрослых нужна дополнительная проверка.",
+        "en": "The day is the same, but the notices differ on the age restriction. You need to confirm the rule for adults."
       },
       "question": {
         "type": "singleChoice",
@@ -18426,22 +18427,22 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Prvi tekst je sigurno netačan.",
-              "cyrillic": "Први текст је сигурно нетачан."
+              "ru": "В воскресенье вход точно бесплатный для всех.",
+              "en": "Admission is definitely free for everyone on Sunday."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Drugi tekst skriva činjenice.",
-              "cyrillic": "Други текст скрива чињенице."
+              "ru": "В воскресенье все точно платят.",
+              "en": "Everyone definitely pays on Sunday."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Izvori se slažu o porastu, ali ga različito objašnjavaju.",
-              "cyrillic": "Извори се слажу о порасту, али га различито објашњавају."
+              "ru": "Детям до 18 лет вход бесплатный по обоим объявлениям. Условия для взрослых лучше уточнить.",
+              "en": "Both notices give free entry to under-18s. Check the admission rule for adults."
             }
           }
         ],
@@ -18449,7 +18450,11 @@
       },
       "words": [],
       "rules": [],
-      "skills": ["b2-comparing-sources"]
+      "skills": ["b2-comparing-sources"],
+      "passage": {
+        "latin": "Obaveštenje A: ulaz je besplatan za sve posetioce u nedelju. Obaveštenje B: u nedelju besplatno ulaze samo posetioci mlađi od 18 godina.",
+        "cyrillic": "Обавештење А: улаз је бесплатан за све посетиоце у недељу. Обавештење Б: у недељу бесплатно улазе само посетиоци млађи од 18 година."
+      }
     },
     {
       "id": "exercise.b2-argument-writing.1",
@@ -18651,22 +18656,22 @@
     },
     {
       "id": "assessment.b2-argument-writing.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Какое предложение добавляет проверяемый пример к тезису о доступности?",
-        "en": "Which line gives a checkable example for a claim about accessibility?"
+        "ru": "Какая поправка отвечает на возражение и делает предполагаемую пользу проверяемой?",
+        "en": "Which revision addresses the objection and makes the proposed benefit testable?"
       },
       "explanation": {
-        "ru": "Третья фраза сообщает конкретную, проверяемую деталь.",
-        "en": "The third sentence gives a concrete, checkable detail."
+        "ru": "Короткие смены учитывают ограничение по персоналу. Число визитов позволяет проверить, помогло ли изменение.",
+        "en": "Short opening hours address staffing limits. Counting student visits helps assess whether the change worked."
       },
       "question": {
         "type": "singleChoice",
@@ -18674,22 +18679,22 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Mera je odlična jer je dobra.",
-              "cyrillic": "Мера је одлична јер је добра."
+              "ru": "Открыться каждое воскресенье и считать любые возражения неуместными.",
+              "en": "Open every Sunday and dismiss all objections."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Svi to već znaju.",
-              "cyrillic": "Сви то већ знају."
+              "ru": "Отказаться от идеи, потому что доступность трудно оценить.",
+              "en": "Drop the idea because accessibility is hard to measure."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Tokom probnog meseca čitaonica ima dva dodatna večernja termina.",
-              "cyrillic": "Током пробног месеца читаоница има два додатна вечерња термина."
+              "ru": "Открыться на два часа по воскресеньям на месяц и сравнить число учеников с обычным графиком.",
+              "en": "Trial two-hour Sunday openings for a month and compare student visits with the regular schedule."
             }
           }
         ],
@@ -18697,7 +18702,11 @@
       },
       "words": [],
       "rules": [],
-      "skills": ["b2-argument-writing"]
+      "skills": ["b2-argument-writing"],
+      "passage": {
+        "latin": "Predlog: biblioteka treba da radi nedeljom da bi bila dostupnija učenicima. Primedba: vikendom je malo zaposlenih.",
+        "cyrillic": "Предлог: библиотека треба да ради недељом да би била доступнија ученицима. Примедба: викендом је мало запослених."
+      }
     },
     {
       "id": "assessment.b2-argument-writing.2",
@@ -18960,22 +18969,22 @@
     },
     {
       "id": "assessment.b2-summary-mediation.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Прочитай отрывок и ответь на вопрос.",
-        "en": "Read the passage and answer the question."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Как точно сообщить о результате сейчас?",
-        "en": "How can you accurately report the result now?"
+        "ru": "Коллега хочет записаться. Какое короткое сообщение сохранит срок и неопределённость?",
+        "en": "A colleague wants to sign up. Which short message preserves the deadline and uncertainty?"
       },
       "explanation": {
-        "ru": "Zasad и уточнение о поступивших ответах сохраняют ограничения исходного текста.",
-        "en": "Zasad and the reference to responses received retain the original limitations."
+        "ru": "Заявка нужна к четвергу. Проведение занятия зависит от числа участников, а подтверждение обещано на пятницу.",
+        "en": "Registration closes on Thursday. The workshop depends on group size, with confirmation promised on Friday."
       },
       "question": {
         "type": "singleChoice",
@@ -18983,34 +18992,34 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Prvi predlog zasad vodi među pristiglim odgovorima.",
-              "cyrillic": "Први предлог засад води међу пристиглим одговорима."
+              "ru": "Подай заявку до закрытия записи в четверг. В пятницу подтвердят, набралась ли группа на субботу.",
+              "en": "Sign up before registration closes on Thursday. On Friday they will confirm whether Saturday’s group has enough people."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Prvi predlog je konačno usvojen.",
-              "cyrillic": "Први предлог је коначно усвојен."
+              "ru": "Занятие точно будет в субботу. Записаться можно в пятницу.",
+              "en": "The workshop is definitely on Saturday. You can sign up on Friday."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Svi učesnici su izabrali prvi predlog.",
-              "cyrillic": "Сви учесници су изабрали први предлог."
+              "ru": "В пятницу регистрация открывается только для первых шести участников.",
+              "en": "Registration opens Friday for the first six people only."
             }
           }
         ],
         "correct": "option.1"
       },
-      "passage": {
-        "latin": "Anketa je još otvorena. Do sada je odgovorilo četrdeset ljudi, od kojih je više od polovine izabralo prvi predlog. Konačni rezultati biće objavljeni u petak.",
-        "cyrillic": "Анкета је још отворена. До сада је одговорило четрдесет људи, од којих је више од половине изабрало први предлог. Коначни резултати биће објављени у петак."
-      },
       "words": [],
       "rules": [],
-      "skills": ["b2-summary-mediation"]
+      "skills": ["b2-summary-mediation"],
+      "passage": {
+        "latin": "Radionica u subotu održava se samo ako se prijavi najmanje šest ljudi. Prijave se zatvaraju u četvrtak, a potvrdu šaljemo u petak.",
+        "cyrillic": "Радионица у суботу одржава се само ако се пријави најмање шест људи. Пријаве се затварају у четвртак, а потврду шаљемо у петак."
+      }
     },
     {
       "id": "assessment.b2-summary-mediation.2",
@@ -19064,130 +19073,22 @@
     },
     {
       "id": "assessment.history.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
-      "sources": ["source.novisad"],
+      "sources": ["source.serbian-language", "source.alphabet"],
       "level": "A0",
-      "difficulty": 1,
+      "difficulty": 2,
       "instructions": {
-        "ru": "Верно ли утверждение?",
-        "en": "Is the statement true?"
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Современный сербский записывают и кириллицей, и латиницей.",
-        "en": "Modern Serbian is written in both Cyrillic and Latin."
+        "ru": "Название города в расписании записано двумя способами. Как объяснить это попутчику?",
+        "en": "A timetable prints the same city name in two scripts. How would you explain this to a fellow passenger?"
       },
       "explanation": {
-        "ru": "Сербский пользуется двумя письменностями.",
-        "en": "Serbian uses both scripts."
-      },
-      "question": {
-        "type": "trueFalse",
-        "correct": "true"
-      },
-      "words": [],
-      "rules": [],
-      "skills": ["history"]
-    },
-    {
-      "id": "assessment.history.2",
-      "version": 1,
-      "reviewStatus": "needs_review",
-      "sources": ["source.novisad"],
-      "level": "A0",
-      "difficulty": 1,
-      "instructions": {
-        "ru": "Верно ли утверждение?",
-        "en": "Is the statement true?"
-      },
-      "prompt": {
-        "ru": "Сербский относится к группе восточнославянских языков.",
-        "en": "Serbian belongs to the East Slavic group."
-      },
-      "explanation": {
-        "ru": "Сербский — южнославянский язык.",
-        "en": "Serbian is a South Slavic language."
-      },
-      "question": {
-        "type": "trueFalse",
-        "correct": "false"
-      },
-      "words": [],
-      "rules": [],
-      "skills": ["history"]
-    },
-    {
-      "id": "assessment.alphabet.1",
-      "version": 1,
-      "reviewStatus": "needs_review",
-      "sources": ["source.novisad"],
-      "level": "A0",
-      "difficulty": 1,
-      "instructions": {
-        "ru": "Верно ли утверждение?",
-        "en": "Is the statement true?"
-      },
-      "prompt": {
-        "ru": "Латинская буква Dž обозначает один звук в слове džep.",
-        "en": "The Latin letter Dž represents one sound in džep."
-      },
-      "explanation": {
-        "ru": "Dž обозначает один звук и соответствует кириллической Џ.",
-        "en": "Dž represents one sound and corresponds to Cyrillic Џ."
-      },
-      "question": {
-        "type": "trueFalse",
-        "correct": "true"
-      },
-      "words": [],
-      "rules": [],
-      "skills": ["alphabet"]
-    },
-    {
-      "id": "assessment.alphabet.2",
-      "version": 1,
-      "reviewStatus": "needs_review",
-      "sources": ["source.novisad"],
-      "level": "A0",
-      "difficulty": 1,
-      "instructions": {
-        "ru": "Верно ли утверждение?",
-        "en": "Is the statement true?"
-      },
-      "prompt": {
-        "ru": "В сербском алфавите 33 буквы.",
-        "en": "The Serbian alphabet has 33 letters."
-      },
-      "explanation": {
-        "ru": "В сербском алфавите 30 букв.",
-        "en": "The Serbian alphabet has 30 letters."
-      },
-      "question": {
-        "type": "trueFalse",
-        "correct": "false"
-      },
-      "words": [],
-      "rules": [],
-      "skills": ["alphabet"]
-    },
-    {
-      "id": "assessment.script.1",
-      "version": 1,
-      "reviewStatus": "needs_review",
-      "sources": ["source.novisad"],
-      "level": "A0",
-      "difficulty": 1,
-      "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
-      },
-      "prompt": {
-        "ru": "Какое слово на латинице соответствует «њива»?",
-        "en": "Which Latin word corresponds to “њива”?"
-      },
-      "explanation": {
-        "ru": "Њ передаётся как Nj: njiva.",
-        "en": "Њ corresponds to Nj, so it is njiva."
+        "ru": "Сегодня сербский используют в обеих письменностях. Название города может выглядеть по-разному и оставаться сербским.",
+        "en": "Both scripts are used in Serbian today. The city name can look different in each script and still be Serbian."
       },
       "question": {
         "type": "singleChoice",
@@ -19195,72 +19096,22 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "njiva",
-              "cyrillic": "њива"
+              "ru": "Город сменил название после реформы письма.",
+              "en": "The city was renamed after the spelling reform."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "niva",
-              "cyrillic": "нива"
+              "ru": "Обе записи могут быть сербскими.",
+              "en": "Both spellings can be Serbian."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "ljiva",
-              "cyrillic": "љива"
-            }
-          }
-        ],
-        "correct": "option.1"
-      },
-      "words": [],
-      "rules": [],
-      "skills": ["script"]
-    },
-    {
-      "id": "assessment.script.2",
-      "version": 1,
-      "reviewStatus": "needs_review",
-      "sources": ["source.novisad"],
-      "level": "A0",
-      "difficulty": 1,
-      "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
-      },
-      "prompt": {
-        "ru": "Какое слово соответствует кириллическому «џеп»?",
-        "en": "Which word corresponds to Cyrillic “џеп”?"
-      },
-      "explanation": {
-        "ru": "Џ обозначает Dž, итоговая латинская форма — džep.",
-        "en": "Џ corresponds to Dž, giving džep."
-      },
-      "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "dep",
-              "cyrillic": "деп"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "džep",
-              "cyrillic": "џеп"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "džeb",
-              "cyrillic": "џеб"
+              "ru": "Это обязательно записи на двух разных языках.",
+              "en": "They must be written in two different languages."
             }
           }
         ],
@@ -19268,26 +19119,188 @@
       },
       "words": [],
       "rules": [],
+      "skills": ["history"]
+    },
+    {
+      "id": "assessment.history.2",
+      "version": 2,
+      "reviewStatus": "needs_review",
+      "sources": ["source.miroslav", "source.karadzic"],
+      "level": "A0",
+      "difficulty": 2,
+      "instructions": {
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
+      },
+      "prompt": {
+        "ru": "У вас две подписи для музейной витрины. Какая последовательность экспонатов от старшего к младшему верна?",
+        "en": "You are arranging a museum display. Which order is correct from oldest to newest?"
+      },
+      "explanation": {
+        "ru": "Евангелие относится к концу XII века, а словарь впервые издали в 1818 году.",
+        "en": "The Gospel dates from the late twelfth century. The dictionary was first published in 1818."
+      },
+      "question": {
+        "type": "singleChoice",
+        "options": [
+          {
+            "id": "option.1",
+            "label": {
+              "ru": "Словарь Караджича, затем Мирославово Евангелие.",
+              "en": "Karadžić’s dictionary, followed by the Miroslav Gospel."
+            }
+          },
+          {
+            "id": "option.2",
+            "label": {
+              "ru": "Оба экспоната относятся к XIX веку.",
+              "en": "Both items date from the nineteenth century."
+            }
+          },
+          {
+            "id": "option.3",
+            "label": {
+              "ru": "Мирославово Евангелие, затем словарь Караджича.",
+              "en": "The Miroslav Gospel, followed by Karadžić’s dictionary."
+            }
+          }
+        ],
+        "correct": "option.3"
+      },
+      "words": [],
+      "rules": [],
+      "skills": ["history"]
+    },
+    {
+      "id": "assessment.alphabet.1",
+      "version": 2,
+      "reviewStatus": "needs_review",
+      "sources": ["source.alphabet", "source.serbian-affricates"],
+      "level": "A0",
+      "difficulty": 2,
+      "instructions": {
+        "ru": "Перепишите всё предложение сербской латиницей.",
+        "en": "Rewrite the full sentence in Serbian Latin script."
+      },
+      "prompt": {
+        "latin": "Đak čita kod kuće.",
+        "cyrillic": "Ђак чита код куће."
+      },
+      "explanation": {
+        "ru": "Здесь встречаются три разные пары букв. Сохраните мягкое начало первого слова, более твёрдый звук в глаголе и мягкий звук в последнем слове.",
+        "en": "This sentence uses three different letter pairs. Keep the softer first consonant, the harder sound in the verb and the softer consonant in the final word."
+      },
+      "question": {
+        "type": "transliteration",
+        "script": "latin",
+        "accepted": ["Đak čita kod kuće."]
+      },
+      "words": [],
+      "rules": [],
+      "skills": ["alphabet"]
+    },
+    {
+      "id": "assessment.alphabet.2",
+      "version": 2,
+      "reviewStatus": "needs_review",
+      "sources": ["source.alphabet", "source.serbian-affricates"],
+      "level": "A0",
+      "difficulty": 2,
+      "instructions": {
+        "ru": "Перепишите всё предложение сербской кириллицей.",
+        "en": "Rewrite the full sentence in Serbian Cyrillic."
+      },
+      "prompt": {
+        "latin": "Džak je pored kuće.",
+        "cyrillic": "Џак је поред куће."
+      },
+      "explanation": {
+        "ru": "В начале первого слова два латинских знака соответствуют одной кириллической букве. Мягкая согласная в последнем слове имеет другую пару.",
+        "en": "The two Latin characters at the start of the first word correspond to one Cyrillic letter. The softer consonant in the last word has a different counterpart."
+      },
+      "question": {
+        "type": "transliteration",
+        "script": "cyrillic",
+        "accepted": ["Џак је поред куће."]
+      },
+      "words": [],
+      "rules": [],
+      "skills": ["alphabet"]
+    },
+    {
+      "id": "assessment.script.1",
+      "version": 2,
+      "reviewStatus": "needs_review",
+      "sources": ["source.novisad"],
+      "level": "A0",
+      "difficulty": 2,
+      "instructions": {
+        "ru": "Перепишите всё предложение сербской латиницей.",
+        "en": "Rewrite the full sentence in Serbian Latin script."
+      },
+      "prompt": {
+        "latin": "Ljilja traži ključ u džepu.",
+        "cyrillic": "Љиља тражи кључ у џепу."
+      },
+      "explanation": {
+        "ru": "Запишите мягкую согласную в имени и в слове «ключ» двумя латинскими знаками. Начало последнего слова тоже передаётся парой знаков.",
+        "en": "Use two Latin characters for the palatal consonant in the name and in the word for key. The last word also starts with a digraph."
+      },
+      "question": {
+        "type": "transliteration",
+        "script": "latin",
+        "accepted": ["Ljilja traži ključ u džepu."]
+      },
+      "words": [],
+      "rules": [],
+      "skills": ["script"]
+    },
+    {
+      "id": "assessment.script.2",
+      "version": 2,
+      "reviewStatus": "needs_review",
+      "sources": ["source.novisad"],
+      "level": "A0",
+      "difficulty": 2,
+      "instructions": {
+        "ru": "Перепишите всё предложение сербской кириллицей.",
+        "en": "Rewrite the full sentence in Serbian Cyrillic."
+      },
+      "prompt": {
+        "latin": "Njena kuća je blizu škole.",
+        "cyrillic": "Њена кућа је близу школе."
+      },
+      "explanation": {
+        "ru": "В начале первого слова два знака образуют одну букву. Во втором и последнем словах у согласных с диакритикой тоже есть кириллические пары.",
+        "en": "The first two characters form one letter. The consonants with diacritics in the second and final words also have Cyrillic counterparts."
+      },
+      "question": {
+        "type": "transliteration",
+        "script": "cyrillic",
+        "accepted": ["Њена кућа је близу школе."]
+      },
+      "words": [],
+      "rules": [],
       "skills": ["script"]
     },
     {
       "id": "assessment.greetings.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A0",
-      "difficulty": 1,
+      "difficulty": 2,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Как поздороваться с незнакомым продавцом днём?",
-        "en": "How do you greet a shop assistant during the day?"
+        "ru": "Утром вы входите в незнакомую пекарню. С чего начнёте разговор?",
+        "en": "You walk into an unfamiliar bakery in the morning. How do you start the conversation?"
       },
       "explanation": {
-        "ru": "Dobar dan — дневное приветствие, подходящее при вежливом обращении.",
-        "en": "Dobar dan is a polite daytime greeting."
+        "ru": "Утреннее приветствие подходит и для вежливого разговора с незнакомым человеком.",
+        "en": "The morning greeting works in a polite exchange with someone you do not know."
       },
       "question": {
         "type": "singleChoice",
@@ -19302,8 +19315,8 @@
           {
             "id": "option.2",
             "label": {
-              "latin": "Dobar dan!",
-              "cyrillic": "Добар дан!"
+              "latin": "Dobro jutro!",
+              "cyrillic": "Добро јутро!"
             }
           },
           {
@@ -19322,22 +19335,22 @@
     },
     {
       "id": "assessment.greetings.2",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A0",
-      "difficulty": 1,
+      "difficulty": 2,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Что уместно сказать при прощании с незнакомым человеком?",
-        "en": "What is appropriate for saying goodbye to someone you do not know?"
+        "ru": "Разговор с продавцом окончен. Как вежливо попрощаться?",
+        "en": "You have finished speaking to the shop assistant. How do you say goodbye politely?"
       },
       "explanation": {
-        "ru": "Doviđenja — вежливая формула прощания.",
-        "en": "Doviđenja is a polite farewell."
+        "ru": "При прощании с незнакомым человеком подходит нейтральная вежливая фраза.",
+        "en": "A neutral polite farewell fits when you leave someone you do not know."
       },
       "question": {
         "type": "singleChoice",
@@ -19352,8 +19365,8 @@
           {
             "id": "option.2",
             "label": {
-              "latin": "Kako si?",
-              "cyrillic": "Како си?"
+              "latin": "Zdravo!",
+              "cyrillic": "Здраво!"
             }
           },
           {
@@ -19368,76 +19381,62 @@
       },
       "words": [],
       "rules": [],
-      "skills": ["greetings"]
+      "skills": ["greetings"],
+      "passage": {
+        "latin": "Dobar dan! Hvala vam.",
+        "cyrillic": "Добар дан! Хвала вам."
+      }
     },
     {
       "id": "assessment.introductions.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A0",
-      "difficulty": 1,
+      "difficulty": 2,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "ru": "Как представиться от первого лица?",
-        "en": "How do you introduce yourself in the first person?"
+        "ru": "Мила сама отвечает на вопрос. Впишите глагол.",
+        "en": "Mila answers for herself. Supply the verb."
       },
       "explanation": {
-        "ru": "Zovem se Iva означает «Меня зовут Ива».",
-        "en": "Zovem se Iva means “My name is Iva”."
+        "ru": "При знакомстве от первого лица нужна форма с окончанием -m. Частица уже дана.",
+        "en": "A first-person introduction uses the verb ending in -m. The particle is already in the sentence."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "Zovem se Iva.",
-              "cyrillic": "Зовем се Ива."
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "Kako se zoveš?",
-              "cyrillic": "Како се зовеш?"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "Zove se Iva.",
-              "cyrillic": "Зове се Ива."
-            }
-          }
-        ],
-        "correct": "option.1"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["Zovem", "Зовем"]
       },
       "words": [],
       "rules": [],
-      "skills": ["introductions"]
+      "skills": ["introductions"],
+      "passage": {
+        "latin": "— Kako se zoveš? — ___ se Mila.",
+        "cyrillic": "— Како се зовеш? — ___ се Мила."
+      }
     },
     {
       "id": "assessment.introductions.2",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A0",
-      "difficulty": 1,
+      "difficulty": 2,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "latin": "Kako ___ zoveš?",
-        "cyrillic": "Како ___ зовеш?"
+        "ru": "Кого Лука представляет собеседнику после себя?",
+        "en": "Who does Luka introduce after himself?"
       },
       "explanation": {
-        "ru": "Како се зовеш? — вопрос об имени.",
-        "en": "Kako se zoveš? asks someone’s name."
+        "ru": "Во второй фразе он представляет другого человека.",
+        "en": "In the second sentence he introduces another person."
       },
       "question": {
         "type": "singleChoice",
@@ -19445,22 +19444,140 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "si",
-              "cyrillic": "си"
+              "ru": "Собеседника.",
+              "en": "The person he is talking to."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "sam",
-              "cyrillic": "сам"
+              "ru": "Ану.",
+              "en": "Ana."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "se",
-              "cyrillic": "се"
+              "ru": "Себя ещё раз.",
+              "en": "Himself again."
+            }
+          }
+        ],
+        "correct": "option.2"
+      },
+      "words": [],
+      "rules": [],
+      "skills": ["introductions"],
+      "passage": {
+        "latin": "Ja sam Luka. Ovo je Ana.",
+        "cyrillic": "Ја сам Лука. Ово је Ана."
+      }
+    },
+    {
+      "id": "assessment.numbers.1",
+      "version": 2,
+      "reviewStatus": "needs_review",
+      "sources": ["source.novisad"],
+      "level": "A0",
+      "difficulty": 2,
+      "instructions": {
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
+      },
+      "prompt": {
+        "ru": "Вам нужны две карты для друзей и четыре для семьи. Напишите общее количество словами.",
+        "en": "You need two tickets for friends and four for family. Write the total in words."
+      },
+      "explanation": {
+        "ru": "Два плюс четыре дают шесть. После числительного уже стоит форма существительного.",
+        "en": "Two plus four is six. The noun form is already supplied."
+      },
+      "question": {
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["Šest", "Шест"]
+      },
+      "words": [],
+      "rules": [],
+      "skills": ["numbers"],
+      "passage": {
+        "latin": "___ karata.",
+        "cyrillic": "___ карата."
+      }
+    },
+    {
+      "id": "assessment.numbers.2",
+      "version": 2,
+      "reviewStatus": "needs_review",
+      "sources": ["source.novisad"],
+      "level": "A0",
+      "difficulty": 2,
+      "instructions": {
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
+      },
+      "prompt": {
+        "ru": "На табличке пропущен один номер. Впишите его словами.",
+        "en": "One number is missing from the sign. Write it in words."
+      },
+      "explanation": {
+        "ru": "Перед шестёркой и сразу после четвёрки идёт пятёрка.",
+        "en": "Five comes after four and before six."
+      },
+      "question": {
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["pet", "пет"]
+      },
+      "words": [],
+      "rules": [],
+      "skills": ["numbers"],
+      "passage": {
+        "latin": "Četiri, ___, šest.",
+        "cyrillic": "Четири, ___, шест."
+      }
+    },
+    {
+      "id": "assessment.first-reading.1",
+      "version": 2,
+      "reviewStatus": "needs_review",
+      "sources": ["source.novisad"],
+      "level": "A0",
+      "difficulty": 2,
+      "instructions": {
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
+      },
+      "prompt": {
+        "ru": "Прочитайте первое слово. Сколько в нём слогов?",
+        "en": "Read the first word. How many syllables does it have?"
+      },
+      "explanation": {
+        "ru": "В первом слове два гласных, и здесь каждый образует слог. Первые два латинских знака передают одну согласную.",
+        "en": "The first word has two vowels, each forming a syllable here. Its first two Latin characters represent one consonant."
+      },
+      "question": {
+        "type": "singleChoice",
+        "options": [
+          {
+            "id": "option.1",
+            "label": {
+              "ru": "Три",
+              "en": "Three"
+            }
+          },
+          {
+            "id": "option.2",
+            "label": {
+              "ru": "Один",
+              "en": "One"
+            }
+          },
+          {
+            "id": "option.3",
+            "label": {
+              "ru": "Два",
+              "en": "Two"
             }
           }
         ],
@@ -19468,203 +19585,35 @@
       },
       "words": [],
       "rules": [],
-      "skills": ["introductions"]
-    },
-    {
-      "id": "assessment.numbers.1",
-      "version": 1,
-      "reviewStatus": "needs_review",
-      "sources": ["source.novisad"],
-      "level": "A0",
-      "difficulty": 1,
-      "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
-      },
-      "prompt": {
-        "ru": "Как по-сербски «семь»?",
-        "en": "What is “seven” in Serbian?"
-      },
-      "explanation": {
-        "ru": "Sedam — семь, šest — шесть, osam — восемь.",
-        "en": "Sedam is seven, šest is six, and osam is eight."
-      },
-      "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "šest",
-              "cyrillic": "шест"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "sedam",
-              "cyrillic": "седам"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "osam",
-              "cyrillic": "осам"
-            }
-          }
-        ],
-        "correct": "option.2"
-      },
-      "words": [],
-      "rules": [],
-      "skills": ["numbers"]
-    },
-    {
-      "id": "assessment.numbers.2",
-      "version": 1,
-      "reviewStatus": "needs_review",
-      "sources": ["source.novisad"],
-      "level": "A0",
-      "difficulty": 1,
-      "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
-      },
-      "prompt": {
-        "ru": "Какое число стоит сразу после девяти?",
-        "en": "Which number comes immediately after nine?"
-      },
-      "explanation": {
-        "ru": "После devet идёт deset.",
-        "en": "Deset follows devet."
-      },
-      "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "deset",
-              "cyrillic": "десет"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "osam",
-              "cyrillic": "осам"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "pet",
-              "cyrillic": "пет"
-            }
-          }
-        ],
-        "correct": "option.1"
-      },
-      "words": [],
-      "rules": [],
-      "skills": ["numbers"]
-    },
-    {
-      "id": "assessment.first-reading.1",
-      "version": 1,
-      "reviewStatus": "needs_review",
-      "sources": ["source.novisad"],
-      "level": "A0",
-      "difficulty": 1,
-      "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
-      },
-      "prompt": {
-        "ru": "Какое слово в этой паре начинается с одной буквы, записанной двумя знаками?",
-        "en": "Which word starts with a single letter written with two characters?"
-      },
-      "explanation": {
-        "ru": "Nj в начале njuška обозначает одну букву.",
-        "en": "Nj at the start of njuška is one letter."
-      },
-      "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "noga",
-              "cyrillic": "нога"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "njuška",
-              "cyrillic": "њушка"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "ruka",
-              "cyrillic": "рука"
-            }
-          }
-        ],
-        "correct": "option.2"
-      },
-      "words": [],
-      "rules": [],
-      "skills": ["first-reading"]
+      "skills": ["first-reading"],
+      "passage": {
+        "latin": "Ljudi čitaju.",
+        "cyrillic": "Људи читају."
+      }
     },
     {
       "id": "assessment.first-reading.2",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A0",
-      "difficulty": 1,
+      "difficulty": 2,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Перепишите всё предложение сербской латиницей.",
+        "en": "Rewrite the full sentence in Serbian Latin script."
       },
       "prompt": {
-        "ru": "Сколько слогов в коротком слове voda?",
-        "en": "How many syllables are in the short word voda?"
+        "latin": "Mačka je tu.",
+        "cyrillic": "Мачка је ту."
       },
       "explanation": {
-        "ru": "В этом слове два слога: vo-da.",
-        "en": "The word has two syllables: vo-da."
+        "ru": "Если трудно прочитать слово целиком, произнесите его по слогам. Затем запишите слоги вместе.",
+        "en": "If the word is hard to read, say it in syllables. Then write the syllables together."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "jedan",
-              "cyrillic": "један"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "dva",
-              "cyrillic": "два"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "tri",
-              "cyrillic": "три"
-            }
-          }
-        ],
-        "correct": "option.2"
+        "type": "transliteration",
+        "script": "latin",
+        "accepted": ["Mačka je tu."]
       },
       "words": [],
       "rules": [],
@@ -19672,22 +19621,22 @@
     },
     {
       "id": "assessment.first-phrases.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A0",
-      "difficulty": 1,
+      "difficulty": 2,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Что сказать, если нужно, чтобы собеседник повторил реплику?",
-        "en": "What can you say if you need the other person to repeat something?"
+        "ru": "Вы расслышали только конец объявления. Попросите собеседника сказать фразу ещё раз.",
+        "en": "You caught only the end of an announcement. Ask the speaker to say it again."
       },
       "explanation": {
-        "ru": "Možete li da ponovite? — просьба повторить.",
-        "en": "Možete li da ponovite? asks for a repetition."
+        "ru": "Просьба повторить даёт ещё один шанс расслышать начало фразы.",
+        "en": "If you missed the beginning, asking for repetition gives you another chance to hear it."
       },
       "question": {
         "type": "singleChoice",
@@ -19695,8 +19644,8 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Račun, molim vas.",
-              "cyrillic": "Рачун, молим вас."
+              "latin": "Govorite sporije, molim vas.",
+              "cyrillic": "Говорите спорије, молим вас."
             }
           },
           {
@@ -19709,8 +19658,8 @@
           {
             "id": "option.3",
             "label": {
-              "latin": "Hvala lepo!",
-              "cyrillic": "Хвала лепо!"
+              "latin": "Hvala, razumem.",
+              "cyrillic": "Хвала, разумем."
             }
           }
         ],
@@ -19722,22 +19671,22 @@
     },
     {
       "id": "assessment.first-phrases.2",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A0",
-      "difficulty": 1,
+      "difficulty": 2,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Как попросить говорить медленнее?",
-        "en": "How do you ask for slower speech?"
+        "ru": "Собеседник повторил фразу, но всё ещё говорит слишком быстро. Что попросите теперь?",
+        "en": "The speaker repeated the sentence but is still speaking too quickly. What do you ask now?"
       },
       "explanation": {
-        "ru": "Sporije означает «медленнее».",
-        "en": "Sporije means “more slowly”."
+        "ru": "Теперь нужно изменить темп речи. Первая просьба прямо говорит об этом.",
+        "en": "The issue is now the pace of speech. The first request addresses it directly."
       },
       "question": {
         "type": "singleChoice",
@@ -19745,80 +19694,66 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Govorite brže.",
-              "cyrillic": "Говорите брже."
+              "latin": "Govorite sporije, molim vas.",
+              "cyrillic": "Говорите спорије, молим вас."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Govorite glasnije.",
-              "cyrillic": "Говорите гласније."
+              "latin": "Možete li da ponovite?",
+              "cyrillic": "Можете ли да поновите?"
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Govorite sporije, molim vas.",
-              "cyrillic": "Говорите спорије, молим вас."
+              "latin": "Doviđenja!",
+              "cyrillic": "Довиђења!"
             }
           }
         ],
-        "correct": "option.3"
+        "correct": "option.1"
       },
       "words": [],
       "rules": [],
-      "skills": ["first-phrases"]
+      "skills": ["first-phrases"],
+      "passage": {
+        "latin": "Izvinite, ne razumem.",
+        "cyrillic": "Извините, не разумем."
+      }
     },
     {
       "id": "assessment.pronouns-biti.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A1",
       "difficulty": 2,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Ona ___ kod kuće.",
-        "cyrillic": "Она ___ код куће."
+        "ru": "Вставьте форму глагола «быть» для двух людей, включая говорящего.",
+        "en": "Supply the form of “to be” for two people including the speaker."
       },
       "explanation": {
-        "ru": "Форма с ona — je.",
-        "en": "Ona takes je."
+        "ru": "Сочетание с говорящим соответствует первому лицу множественного числа.",
+        "en": "A group that includes the speaker takes the first person plural."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "sam",
-              "cyrillic": "сам"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "ste",
-              "cyrillic": "сте"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "je",
-              "cyrillic": "је"
-            }
-          }
-        ],
-        "correct": "option.3"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["smo", "смо"]
       },
       "words": [],
       "rules": [],
-      "skills": ["pronouns-biti"]
+      "skills": ["pronouns-biti"],
+      "passage": {
+        "latin": "Ana i ja ___ u biblioteci.",
+        "cyrillic": "Ана и ја ___ у библиотеци."
+      }
     },
     {
       "id": "assessment.pronouns-biti.2",
@@ -19872,253 +19807,163 @@
     },
     {
       "id": "assessment.present-negation.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A1",
       "difficulty": 2,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Ja ___ knjigu uveče.",
-        "cyrillic": "Ја ___ књигу увече."
+        "ru": "Отрицайте действие во второй части одним и тем же глаголом.",
+        "en": "Make the action in the second half negative using the same verb."
       },
       "explanation": {
-        "ru": "Čitam — форма первого лица единственного числа.",
-        "en": "Čitam is first-person singular."
+        "ru": "Подлежащее остаётся в третьем лице единственного числа. Отрицательная частица пишется отдельно.",
+        "en": "The subject stays in the third person singular. Write the negative particle separately."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "čitaju",
-              "cyrillic": "читају"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "čitam",
-              "cyrillic": "читам"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "čitaš",
-              "cyrillic": "читаш"
-            }
-          }
-        ],
-        "correct": "option.2"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["ne radi", "не ради"]
       },
       "words": [],
       "rules": [],
-      "skills": ["present-negation"]
+      "skills": ["present-negation"],
+      "passage": {
+        "latin": "Luka radi subotom, ali nedeljom ___.",
+        "cyrillic": "Лука ради суботом, али недељом ___."
+      }
     },
     {
       "id": "assessment.present-negation.2",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A1",
       "difficulty": 2,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "ru": "Как написать «я сегодня не учусь»?",
-        "en": "How do you write “I’m not studying today”?"
+        "ru": "Продолжите тем же глаголом и скажите, что у вас нет времени.",
+        "en": "Use the same verb to say you have no time."
       },
       "explanation": {
-        "ru": "Обычное ne пишется отдельно, форма от ja — učim.",
-        "en": "Ordinary ne is separate, and ja takes učim."
+        "ru": "У глагола «иметь» в первом лице особая слитная отрицательная форма.",
+        "en": "In the first person, the verb for “have” uses a special one-word negative form."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "Ne učim danas.",
-              "cyrillic": "Не учим данас."
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "Neučim danas.",
-              "cyrillic": "Неучим данас."
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "Ne uči danas.",
-              "cyrillic": "Не учи данас."
-            }
-          }
-        ],
-        "correct": "option.1"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["nemam", "немам"]
       },
       "words": [],
       "rules": [],
-      "skills": ["present-negation"]
+      "skills": ["present-negation"],
+      "passage": {
+        "latin": "Imam knjigu, ali ___ vremena da čitam.",
+        "cyrillic": "Имам књигу, али ___ времена да читам."
+      }
     },
     {
       "id": "assessment.noun-gender-plurals.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A1",
       "difficulty": 2,
       "instructions": {
-        "ru": "Выбери ответ.",
-        "en": "Choose an answer."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "ru": "Какое слово среднего рода?",
-        "en": "Which word is neuter?"
+        "ru": "Поставьте слово «письмо» в форму для количества два.",
+        "en": "Put the word for letter in the form used after two."
       },
       "explanation": {
-        "ru": "Pismo — слово среднего рода.",
-        "en": "Pismo is neuter."
+        "ru": "У этого слова среднего рода после двух используется форма с окончанием -a.",
+        "en": "This neuter noun takes the ending -a after two."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "soba",
-              "cyrillic": "соба"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "pismo",
-              "cyrillic": "писмо"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "grad",
-              "cyrillic": "град"
-            }
-          }
-        ],
-        "correct": "option.2"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["pisma", "писма"]
       },
       "words": [],
       "rules": [],
-      "skills": ["noun-gender-plurals"]
+      "skills": ["noun-gender-plurals"],
+      "passage": {
+        "latin": "Na stolu je jedno pismo, a u torbi su dva ___.",
+        "cyrillic": "На столу је једно писмо, а у торби су два ___."
+      }
     },
     {
       "id": "assessment.noun-gender-plurals.2",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A1",
       "difficulty": 2,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Ovde su dve ___. (soba)",
-        "cyrillic": "Овде су две ___. (соба)"
+        "ru": "Повторите существительное в форме для двух комнат.",
+        "en": "Repeat the noun in the form for two rooms."
       },
       "explanation": {
-        "ru": "Форма после dve — sobe.",
-        "en": "Dve takes sobe here."
+        "ru": "Для этого существительного женского рода после «две» используется окончание -e.",
+        "en": "This feminine noun takes the ending -e after the number two."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "soba",
-              "cyrillic": "соба"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "sobe",
-              "cyrillic": "собе"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "sobu",
-              "cyrillic": "собу"
-            }
-          }
-        ],
-        "correct": "option.2"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["sobe", "собе"]
       },
       "words": [],
       "rules": [],
-      "skills": ["noun-gender-plurals"]
+      "skills": ["noun-gender-plurals"],
+      "passage": {
+        "latin": "Ovde je jedna velika soba, a tamo su dve velike ___.",
+        "cyrillic": "Овде је једна велика соба, а тамо су две велике ___."
+      }
     },
     {
       "id": "assessment.agreement-questions.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A1",
       "difficulty": 2,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Ovo je ___ pismo. (nov)",
-        "cyrillic": "Ово је ___ писмо. (нов)"
+        "ru": "Согласуйте то же прилагательное с существительным во второй части.",
+        "en": "Make the same adjective agree with the noun in the second half."
       },
       "explanation": {
-        "ru": "Pismo среднего рода, поэтому novo.",
-        "en": "Pismo is neuter and takes novo."
+        "ru": "Во второй части существительное женского рода, поэтому меняется окончание прилагательного.",
+        "en": "The noun in the second half is feminine, so the adjective ending changes."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "novo",
-              "cyrillic": "ново"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "nova",
-              "cyrillic": "нова"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "novi",
-              "cyrillic": "нови"
-            }
-          }
-        ],
-        "correct": "option.1"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["mala", "мала"]
       },
       "words": [],
       "rules": [],
-      "skills": ["agreement-questions"]
+      "skills": ["agreement-questions"],
+      "passage": {
+        "latin": "Ovo je mali stan, a ono je ___ soba.",
+        "cyrillic": "Ово је мали стан, а оно је ___ соба."
+      }
     },
     {
       "id": "assessment.agreement-questions.2",
@@ -20172,53 +20017,35 @@
     },
     {
       "id": "assessment.accusative-locative.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad"],
       "level": "A1",
       "difficulty": 2,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Idem u ___. (biblioteka)",
-        "cyrillic": "Идем у ___. (библиотека)"
+        "ru": "Повторите слово «библиотека», чтобы указать место чтения.",
+        "en": "Change the form of “library” to say where you read."
       },
       "explanation": {
-        "ru": "При движении к цели после u нужен аккузатив biblioteku.",
-        "en": "A destination after u takes accusative biblioteku."
+        "ru": "Первая фраза задаёт направление. Во второй нужен местный падеж. Перед окончанием -i здесь меняется согласная.",
+        "en": "The first sentence gives a destination. The second requires the locative, with a consonant change before -i."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "biblioteci",
-              "cyrillic": "библиотеци"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "biblioteku",
-              "cyrillic": "библиотеку"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "biblioteka",
-              "cyrillic": "библиотека"
-            }
-          }
-        ],
-        "correct": "option.2"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["biblioteci", "библиотеци"]
       },
       "words": [],
       "rules": [],
-      "skills": ["accusative-locative"]
+      "skills": ["accusative-locative"],
+      "passage": {
+        "latin": "Idem u biblioteku. Posle toga čitam u ___.",
+        "cyrillic": "Идем у библиотеку. После тога читам у ___."
+      }
     },
     {
       "id": "assessment.accusative-locative.2",
@@ -20272,53 +20099,35 @@
     },
     {
       "id": "assessment.transport.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-a2"],
       "level": "A2",
       "difficulty": 3,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Putujem ___, a ne autobusom.",
-        "cyrillic": "Путујем ___, а не аутобусом."
+        "ru": "Поставьте слово «станция» в форму, нужную для конечной точки маршрута.",
+        "en": "Put the word for station in the form required for the end of the route."
       },
       "explanation": {
-        "ru": "Транспорт назван творительным падежом vozom.",
-        "en": "The means of travel is instrumental vozom."
+        "ru": "В конструкции «от … до …» оба предлога требуют родительного падежа.",
+        "en": "Both prepositions in the Serbian equivalent of “from … to …” take the genitive."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "vozom",
-              "cyrillic": "возом"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "vozu",
-              "cyrillic": "возу"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "voz",
-              "cyrillic": "воз"
-            }
-          }
-        ],
-        "correct": "option.1"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["stanice", "станице"]
       },
       "words": [],
       "rules": [],
-      "skills": ["transport"]
+      "skills": ["transport"],
+      "passage": {
+        "latin": "Na mapi je stanica. Od pijace do ___ idem peške.",
+        "cyrillic": "На мапи је станица. Од пијаце до ___ идем пешке."
+      }
     },
     {
       "id": "assessment.transport.2",
@@ -20376,53 +20185,35 @@
     },
     {
       "id": "assessment.future-plans.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-a2"],
       "level": "A2",
       "difficulty": 3,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Sutra ___ poslati poruku. (mi)",
-        "cyrillic": "Сутра ___ послати поруку. (ми)"
+        "ru": "Скажите «мы приедем» в будущем времени, используя глагол из первой фразы.",
+        "en": "Say “we will arrive” using the future form of the verb meaning to arrive."
       },
       "explanation": {
-        "ru": "Mi требует формы ćemo.",
-        "en": "Mi takes ćemo."
+        "ru": "Группа включает говорящего, так что нужна форма первого лица множественного числа. Инфинитив на -ći остаётся целым.",
+        "en": "The group includes the speaker, so use the first person plural. The infinitive ending in -ći remains intact."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "će",
-              "cyrillic": "ће"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "ćete",
-              "cyrillic": "ћете"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "ćemo",
-              "cyrillic": "ћемо"
-            }
-          }
-        ],
-        "correct": "option.3"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["stići ćemo", "стићи ћемо", "ćemo stići", "ћемо стићи"]
       },
       "words": [],
       "rules": [],
-      "skills": ["future-plans"]
+      "skills": ["future-plans"],
+      "passage": {
+        "latin": "Plan: stići u subotu. Mina i ja ___ posle ručka.",
+        "cyrillic": "План: стићи у суботу. Мина и ја ___ после ручка."
+      }
     },
     {
       "id": "assessment.future-plans.2",
@@ -20476,22 +20267,22 @@
     },
     {
       "id": "assessment.polite-requests.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-a2"],
       "level": "A2",
       "difficulty": 3,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "latin": "___ ovde, molim vas. (sačekati)",
-        "cyrillic": "___ овде, молим вас. (сачекати)"
+        "ru": "Вам нужно пересесть, и вы просите незнакомого человека помочь найти остановку. Как звучит вежливая просьба?",
+        "en": "You need to change buses and ask a stranger to help you find the stop. Which request is polite?"
       },
       "explanation": {
-        "ru": "Sačekajte — вежливая повелительная форма.",
-        "en": "Sačekajte is the polite imperative."
+        "ru": "Условная форма смягчает просьбу, а обращение подходит незнакомому человеку.",
+        "en": "The conditional softens the request and the form of address suits a stranger."
       },
       "question": {
         "type": "singleChoice",
@@ -20499,26 +20290,26 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Sačekajte",
-              "cyrillic": "Сачекајте"
+              "latin": "Pokaži mi stanicu odmah.",
+              "cyrillic": "Покажи ми станицу одмах."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Sačekali",
-              "cyrillic": "Сачекали"
+              "latin": "Da li biste mogli da mi pokažete stanicu?",
+              "cyrillic": "Да ли бисте могли да ми покажете станицу?"
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Sačekam",
-              "cyrillic": "Сачекам"
+              "latin": "Juče sam tražio stanicu.",
+              "cyrillic": "Јуче сам тражио станицу."
             }
           }
         ],
-        "correct": "option.1"
+        "correct": "option.2"
       },
       "words": [],
       "rules": [],
@@ -20576,53 +20367,35 @@
     },
     {
       "id": "assessment.past-events.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-a2"],
       "level": "A2",
       "difficulty": 3,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Jovana je ___ u biblioteku. (ići)",
-        "cyrillic": "Јована је ___ у библиотеку. (ићи)"
+        "ru": "Используйте тот же глагол в прошедшем времени для Мины.",
+        "en": "Use the same verb in the past tense for Mina."
       },
       "explanation": {
-        "ru": "С Jovana употребляется форма женского рода išla.",
-        "en": "Jovana takes feminine išla."
+        "ru": "Причастие согласуется с новым подлежащим в женском роде. Вспомогательный глагол уже есть.",
+        "en": "The participle agrees with the new feminine subject. The auxiliary is already present."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "išao",
-              "cyrillic": "ишао"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "išle",
-              "cyrillic": "ишле"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "išla",
-              "cyrillic": "ишла"
-            }
-          }
-        ],
-        "correct": "option.3"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["otvorila", "отворила"]
       },
       "words": [],
       "rules": [],
-      "skills": ["past-events"]
+      "skills": ["past-events"],
+      "passage": {
+        "latin": "Petar je otvorio vrata, a Mina je ___ prozor.",
+        "cyrillic": "Петар је отворио врата, а Мина је ___ прозор."
+      }
     },
     {
       "id": "assessment.past-events.2",
@@ -20680,53 +20453,35 @@
     },
     {
       "id": "assessment.relative-clauses.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b1"],
       "level": "B1",
       "difficulty": 4,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Ovo je knjiga ___ sam kupio juče.",
-        "cyrillic": "Ово је књига ___ сам купио јуче."
+        "ru": "Свяжите части относительным местоимением. Коллега указан в единственном числе.",
+        "en": "Link the clauses with a relative pronoun. The colleague is singular."
       },
       "explanation": {
-        "ru": "Knjiga женского рода, здесь прямой объект koju.",
-        "en": "Knjiga is feminine and the direct object is koju."
+        "ru": "Местоимение относится к слову мужского рода. Предлог совместности требует творительного падежа.",
+        "en": "The pronoun refers to a masculine noun. The preposition of accompaniment takes the instrumental."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "koju",
-              "cyrillic": "коју"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "koja",
-              "cyrillic": "која"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "kojoj",
-              "cyrillic": "којој"
-            }
-          }
-        ],
-        "correct": "option.1"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["kojim", "којим"]
       },
       "words": [],
       "rules": [],
-      "skills": ["relative-clauses"]
+      "skills": ["relative-clauses"],
+      "passage": {
+        "latin": "Ovo je kolega s ___ radim na projektu.",
+        "cyrillic": "Ово је колега с ___ радим на пројекту."
+      }
     },
     {
       "id": "assessment.relative-clauses.2",
@@ -20780,53 +20535,35 @@
     },
     {
       "id": "assessment.cases-context.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b1"],
       "level": "B1",
       "difficulty": 4,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Vidimo se ispred ___. (pozorište)",
-        "cyrillic": "Видимо се испред ___. (позориште)"
+        "ru": "В оба пропуска впишите одну и ту же форму слова «музей».",
+        "en": "Give the single form of “museum” that fits both gaps."
       },
       "explanation": {
-        "ru": "Ispred требует родительного pozorišta.",
-        "en": "Ispred takes genitive pozorišta."
+        "ru": "Принадлежность здания и положение перед музеем выражаются здесь родительным падежом.",
+        "en": "Both the relationship between the building and the museum and the location in front of it use the genitive here."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "pozorištu",
-              "cyrillic": "позоришту"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "pozorištem",
-              "cyrillic": "позориштем"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "pozorišta",
-              "cyrillic": "позоришта"
-            }
-          }
-        ],
-        "correct": "option.3"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["muzeja", "музеја"]
       },
       "words": [],
       "rules": [],
-      "skills": ["cases-context"]
+      "skills": ["cases-context"],
+      "passage": {
+        "latin": "Sastanak je u zgradi ___, a ispred ___ čeka vodič.",
+        "cyrillic": "Састанак је у згради ___, а испред ___ чека водич."
+      }
     },
     {
       "id": "assessment.cases-context.2",
@@ -20884,22 +20621,22 @@
     },
     {
       "id": "assessment.job-interview.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b1"],
       "level": "B1",
       "difficulty": 4,
       "instructions": {
-        "ru": "Прочитай отрывок и ответь на вопрос.",
-        "en": "Read the passage and answer the question."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Когда нужно подтвердить приход?",
-        "en": "When must people confirm they will attend?"
+        "ru": "Вы можете прийти и хотите ответить письменно. Какая фраза подтверждает договорённость целиком?",
+        "en": "You can attend and want to reply in writing. Which line confirms the full arrangement?"
       },
       "explanation": {
-        "ru": "Подтверждение ждут до четверга, встреча в пятницу.",
-        "en": "Confirm by Thursday; the meeting is Friday."
+        "ru": "Хорошее подтверждение принимает приглашение и сохраняет день и время встречи.",
+        "en": "A good confirmation accepts the invitation and preserves the agreed day and time."
       },
       "question": {
         "type": "singleChoice",
@@ -20907,34 +20644,34 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Do petka u podne.",
-              "cyrillic": "До петка у подне."
+              "latin": "Potvrđujem dolazak u utorak u devet. Hvala na pozivu.",
+              "cyrillic": "Потврђујем долазак у уторак у девет. Хвала на позиву."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Do četvrtka u podne.",
-              "cyrillic": "До четвртка у подне."
+              "latin": "Javiću da li mogu da dođem u utorak.",
+              "cyrillic": "Јавићу да ли могу да дођем у уторак."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Posle razgovora.",
-              "cyrillic": "После разговора."
+              "latin": "Potvrđujem dolazak u utorak u deset.",
+              "cyrillic": "Потврђујем долазак у уторак у десет."
             }
           }
         ],
-        "correct": "option.2"
-      },
-      "passage": {
-        "latin": "Na razgovor pozivamo kandidate u petak. Molimo vas da dolazak potvrdite do četvrtka u podne.",
-        "cyrillic": "На разговор позивамо кандидате у петак. Молимо вас да долазак потврдите до четвртка у подне."
+        "correct": "option.1"
       },
       "words": [],
       "rules": [],
-      "skills": ["job-interview"]
+      "skills": ["job-interview"],
+      "passage": {
+        "latin": "Razgovor je u utorak u devet. Molimo vas da javite da li dolazite.",
+        "cyrillic": "Разговор је у уторак у девет. Молимо вас да јавите да ли долазите."
+      }
     },
     {
       "id": "assessment.job-interview.2",
@@ -20988,53 +20725,35 @@
     },
     {
       "id": "assessment.verb-aspect.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Celo jutro je ___ članak, ali ga još nije završila.",
-        "cyrillic": "Цело јутро је ___ чланак, али га још није завршила."
+        "ru": "Подчеркните завершение действия тем же глаголом в другом виде.",
+        "en": "Use the corresponding aspect of the verb to emphasize completion."
       },
       "explanation": {
-        "ru": "Длительность и незавершённость требуют процессуального pisala.",
-        "en": "Duration without completion calls for pisala."
+        "ru": "Первое предложение описывает процесс, второе выделяет достигнутый результат.",
+        "en": "The first sentence describes the process. The second highlights the result."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "napisala",
-              "cyrillic": "написала"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "pisala",
-              "cyrillic": "писала"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "objavila",
-              "cyrillic": "објавила"
-            }
-          }
-        ],
-        "correct": "option.2"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["napisala", "написала"]
       },
       "words": [],
       "rules": [],
-      "skills": ["verb-aspect"]
+      "skills": ["verb-aspect"],
+      "passage": {
+        "latin": "Dva sata sam pisala pismo. Konačno sam ga ___.",
+        "cyrillic": "Два сата сам писала писмо. Коначно сам га ___."
+      }
     },
     {
       "id": "assessment.verb-aspect.2",
@@ -21092,53 +20811,35 @@
     },
     {
       "id": "assessment.passive-register.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Svi zahtevi su ___. (pregledati)",
-        "cyrillic": "Сви захтеви су ___. (прегледати)"
+        "ru": "Перепишите сообщение в пассиве. Вставьте причастие.",
+        "en": "Recast the message in the passive. Supply the participle."
       },
       "explanation": {
-        "ru": "Zahtevi — мужской род множественного числа, поэтому pregledani.",
-        "en": "Zahtevi is masculine plural, so use pregledani."
+        "ru": "Теперь в центре сообщения результат, а причастие согласуется со словом мужского рода.",
+        "en": "The result is now the focus, and the participle agrees with the masculine noun."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "pregledani",
-              "cyrillic": "прегледани"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "pregledane",
-              "cyrillic": "прегледане"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "pregledana",
-              "cyrillic": "прегледана"
-            }
-          }
-        ],
-        "correct": "option.1"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["odobren", "одобрен"]
       },
       "words": [],
       "rules": [],
-      "skills": ["passive-register"]
+      "skills": ["passive-register"],
+      "passage": {
+        "latin": "Komisija je odobrila zahtev. Zahtev je ___.",
+        "cyrillic": "Комисија је одобрила захтев. Захтев је ___."
+      }
     },
     {
       "id": "assessment.passive-register.2",
@@ -21196,22 +20897,22 @@
     },
     {
       "id": "assessment.conditional-concession.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "latin": "Da smo dobili poruku, javili ___ vam se ranije.",
-        "cyrillic": "Да смо добили поруку, јавили ___ вам се раније."
+        "ru": "Как представить противоположный результат в нереальном условии о прошлом?",
+        "en": "Which sentence imagines the opposite result under a counterfactual past condition?"
       },
       "explanation": {
-        "ru": "В главной части подразумевается mi, поэтому bismo.",
-        "en": "The main clause implies mi, so use bismo."
+        "ru": "Факты уже произошли. Нереальное условие воображает другое прошлое и другой результат.",
+        "en": "The events have already happened. The counterfactual condition imagines a different past and result."
       },
       "question": {
         "type": "singleChoice",
@@ -21219,22 +20920,22 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "biste",
-              "cyrillic": "бисте"
+              "latin": "Ako ponesemo mapu, nećemo zalutati.",
+              "cyrillic": "Ако понесемо мапу, нећемо залутати."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "bih",
-              "cyrillic": "бих"
+              "latin": "Iako smo poneli mapu, zalutali smo.",
+              "cyrillic": "Иако смо понели мапу, залутали смо."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "bismo",
-              "cyrillic": "бисмо"
+              "latin": "Da smo poneli mapu, ne bismo zalutali.",
+              "cyrillic": "Да смо понели мапу, не бисмо залутали."
             }
           }
         ],
@@ -21242,7 +20943,11 @@
       },
       "words": [],
       "rules": [],
-      "skills": ["conditional-concession"]
+      "skills": ["conditional-concession"],
+      "passage": {
+        "latin": "Nismo poneli mapu i zalutali smo.",
+        "cyrillic": "Нисмо понели мапу и залутали смо."
+      }
     },
     {
       "id": "assessment.conditional-concession.2",
@@ -21300,53 +21005,35 @@
     },
     {
       "id": "assessment.cause-experiencer.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Выбери подходящую форму.",
-        "en": "Choose the best form."
+        "ru": "Дополните фразу.",
+        "en": "Complete the sentence."
       },
       "prompt": {
-        "latin": "Zbog ___ sastanak je odložen. (nevreme)",
-        "cyrillic": "Због ___ састанак је одложен. (невреме)"
+        "ru": "Замените имя человека, которому было трудно, короткой формой местоимения.",
+        "en": "Use the short pronoun for the person who had trouble falling asleep."
       },
       "explanation": {
-        "ru": "Причина после zbog выражается родительным nevremena.",
-        "en": "Zbog takes genitive nevremena for the cause."
+        "ru": "Переживающее лицо стоит в дательном падеже. После первого слова короткое местоимение предшествует вспомогательному глаголу.",
+        "en": "The experiencer is in the dative. After the first word, the short pronoun comes before the auxiliary."
       },
       "question": {
-        "type": "singleChoice",
-        "options": [
-          {
-            "id": "option.1",
-            "label": {
-              "latin": "nevremenu",
-              "cyrillic": "невремену"
-            }
-          },
-          {
-            "id": "option.2",
-            "label": {
-              "latin": "nevremenom",
-              "cyrillic": "невременом"
-            }
-          },
-          {
-            "id": "option.3",
-            "label": {
-              "latin": "nevremena",
-              "cyrillic": "невремена"
-            }
-          }
-        ],
-        "correct": "option.3"
+        "type": "fillInBlank",
+        "script": "either",
+        "accepted": ["joj", "јој"]
       },
       "words": [],
       "rules": [],
-      "skills": ["cause-experiencer"]
+      "skills": ["cause-experiencer"],
+      "passage": {
+        "latin": "Jelena je čekala rezultate. Dugo ___ je bilo teško da zaspi.",
+        "cyrillic": "Јелена је чекала резултате. Дуго ___ је било тешко да заспи."
+      }
     },
     {
       "id": "assessment.cause-experiencer.2",
@@ -21400,22 +21087,22 @@
     },
     {
       "id": "assessment.arguments-reading.1",
-      "version": 1,
+      "version": 2,
       "reviewStatus": "needs_review",
       "sources": ["source.novisad-b2"],
       "level": "B2",
       "difficulty": 5,
       "instructions": {
-        "ru": "Прочитай отрывок и ответь на вопрос.",
-        "en": "Read the passage and answer the question."
+        "ru": "Выберите подходящий ответ.",
+        "en": "Choose the best answer."
       },
       "prompt": {
-        "ru": "Какова позиция комитета?",
-        "en": "What is the committee’s position?"
+        "ru": "Какой заголовок передаёт вывод автора для городской газеты?",
+        "en": "Which headline accurately conveys the author’s conclusion for a local paper?"
       },
       "explanation": {
-        "ru": "Комитет предлагает ограниченное испытание при неизученных расходах.",
-        "en": "The committee proposes a limited trial while costs remain unknown."
+        "ru": "Рост наблюдался, но несколько событий совпали по времени. Текст не позволяет оценить вклад каждого.",
+        "en": "The rise was observed, but several events coincided. The text cannot establish each event’s contribution."
       },
       "question": {
         "type": "singleChoice",
@@ -21423,34 +21110,34 @@
           {
             "id": "option.1",
             "label": {
-              "latin": "Trajno uvesti izmene svuda.",
-              "cyrillic": "Трајно увести измене свуда."
+              "ru": "Пассажиров стало больше. Вклад ночного маршрута пока неясен.",
+              "en": "Ridership rose. The night route’s contribution is still unclear."
             }
           },
           {
             "id": "option.2",
             "label": {
-              "latin": "Probati ih u jednoj čitaonici.",
-              "cyrillic": "Пробати их у једној читаоници."
+              "ru": "Ночной маршрут вызвал весь рост пассажиропотока.",
+              "en": "The night route caused the entire rise in ridership."
             }
           },
           {
             "id": "option.3",
             "label": {
-              "latin": "Zatvoriti sve čitaonice.",
-              "cyrillic": "Затворити све читаонице."
+              "ru": "Концерты не повлияли на число пассажиров.",
+              "en": "The concerts had no effect on ridership."
             }
           }
         ],
-        "correct": "option.2"
-      },
-      "passage": {
-        "latin": "Izmene bi mogle pomoći studentima koji uče uveče. Međutim, troškovi još nisu procenjeni. Predlog odbora je da se izmene testiraju samo u jednoj čitaonici.",
-        "cyrillic": "Измене би могле помоћи студентима који уче увече. Међутим, трошкови још нису процењени. Предлог одбора је да се измене тестирају само у једној читаоници."
+        "correct": "option.1"
       },
       "words": [],
       "rules": [],
-      "skills": ["arguments-reading"]
+      "skills": ["arguments-reading"],
+      "passage": {
+        "latin": "Broj putnika je porastao nakon uvođenja noćne linije. Ipak, u istom periodu su održana tri velika koncerta, pa ne možemo utvrditi koliko je nova linija doprinela porastu.",
+        "cyrillic": "Број путника је порастао након увођења ноћне линије. Ипак, у истом периоду су одржана три велика концерта, па не можемо утврдити колико је нова линија допринела порасту."
+      }
     },
     {
       "id": "assessment.arguments-reading.2",
@@ -27969,6 +27656,18 @@
       "id": "source.cefr-companion",
       "title": "Council of Europe · CEFR Companion Volume",
       "url": "https://rm.coe.int/common-european-frameworkof-reference-for-languages-learning-teaching/16809ea0d4",
+      "role": "reference"
+    },
+    {
+      "id": "source.serbian-affricates",
+      "title": "Draga Zec · The place of the palatal affricates ć, đ and č, dž in the sound system of Serbian",
+      "url": "https://doi.org/10.2298/JFI0359039Z",
+      "role": "reference"
+    },
+    {
+      "id": "source.serbian-consonants",
+      "title": "Safari and Taghdimi · A Phonological Contrastive Analysis of Persian and Serbian",
+      "url": "https://doi.fil.bg.ac.rs/pdf/journals/analiff/2023-1/analiff-2023-35-1-8.pdf",
       "role": "reference"
     }
   ],

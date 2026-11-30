@@ -30,7 +30,7 @@ import {
 } from "../components/common";
 import { WordList } from "../components/word-list";
 import { ExerciseView } from "../components/exercise";
-import { AlphabetChart } from "../components/alphabet";
+import { AlphabetChart, AlphabetPronunciation } from "../components/alphabet";
 import { ContentImage } from "../components/content-image";
 
 export function LessonPage() {
@@ -54,6 +54,7 @@ function Lesson({ row }: { row: CourseLesson }) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [step, completed]);
+  const introduction = lesson.blocks[0];
   const block = lesson.blocks[step]!;
   const nextLesson = coursesById.get(courseId)?.lessons[number]?.lesson;
   const next = () => {
@@ -163,6 +164,11 @@ function Lesson({ row }: { row: CourseLesson }) {
                   <small>{example.translation[locale]}</small>
                 </blockquote>
               ))}
+              {block.pronunciationContrasts && (
+                <AlphabetPronunciation
+                  contrasts={block.pronunciationContrasts}
+                />
+              )}
             </article>
           )}
           {block.type === "alphabet" && (
@@ -219,6 +225,15 @@ function Lesson({ row }: { row: CourseLesson }) {
           )}
         </>
       )}
+      {completed &&
+        introduction?.type === "theory" &&
+        introduction.pronunciationContrasts && (
+          <div className="reading-panel">
+            <AlphabetPronunciation
+              contrasts={introduction.pronunciationContrasts}
+            />
+          </div>
+        )}
       <details className="reference">
         <summary>{t("sources")}</summary>
         <ul>

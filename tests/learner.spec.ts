@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { backupSchema, validatePack } from "../packages/types/src/index.ts";
+import {
+  backupSchema,
+  emptyBackup,
+  validatePack,
+} from "../packages/types/src/index.ts";
 
 test("answers Mile in Serbian, recovers from a wrong reply and recalls the phrase after reload", async ({
   page,
@@ -180,18 +184,28 @@ test("offers an optional lesson check and practices only material reached in the
   await expect(
     page.getByRole("heading", { name: "Контрольная по уроку" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Верно", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Обе записи могут быть сербскими." })
+    .click();
   await page.getByRole("button", { name: "Ответить", exact: true }).click();
   await expect(page.locator(".feedback")).toHaveCount(0);
-  await page.getByRole("button", { name: "Верно", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Оба экспоната относятся к XIX веку." })
+    .click();
   await page.getByRole("button", { name: "Завершить контрольную" }).click();
   await expect(page.getByText("Правильно выполнено 1 из 2")).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Разбор ответов" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "К уроку", exact: true }).click();
+  const result = page.locator(".completion");
+  const continueLesson = result.getByRole("link", { name: "Продолжить урок" });
+  await expect(continueLesson).toHaveClass(/button-primary/);
   await expect(
-    page.getByRole("heading", { name: "Урок завершён" }),
+    result.getByRole("button", { name: "Пройти контрольную ещё раз" }),
+  ).toHaveClass(/button-ghost/);
+  await continueLesson.click();
+  await expect(
+    page.getByRole("heading", { name: "Сербский алфавит" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "К программе курса" }).click();
   await practice.click();
@@ -200,6 +214,70 @@ test("offers an optional lesson check and practices only material reached in the
   await expect(
     page.getByRole("button", { name: "Начать тренировку" }),
   ).toBeDisabled();
+});
+
+test("retains a completed version-one alphabet lesson and checks whole sentences in both directions", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  const now = Date.now();
+  const backup = emptyBackup(now);
+  backup.settings.script = "both";
+  backup.progress.push({
+    lessonId: "lesson.alphabet",
+    lessonVersion: 1,
+    completed: true,
+    step: 6,
+    feedbackId: null,
+    updatedAt: now,
+  });
+  await page.goto("/#/settings");
+  await page.locator("input[type=file]").setInputFiles({
+    name: "alphabet-v1.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(backup)),
+  });
+  await page.getByRole("button", { name: "Подтвердить" }).click();
+  await expect(page.getByRole("status")).toContainText(
+    "Резервная копия восстановлена",
+  );
+  await page.goto("/#/course/lesson.alphabet");
+  await expect(
+    page.getByRole("heading", { name: "Урок завершён" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Как звучат сложные буквы" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Закрепить материал" }).click();
+
+  const question = page.locator(".exercise-panel h2");
+  const answer = page.getByRole("textbox", { name: "Ваш ответ" });
+  await expect(question.locator("[lang='sr-Cyrl']")).toHaveText(
+    "Ђак чита код куће.",
+  );
+  await expect(question.locator("[lang='sr-Latn']")).toHaveCount(0);
+  await answer.fill("Džak čita kod kuće.");
+  await page.getByRole("button", { name: "Ответить", exact: true }).click();
+  await expect(question.locator("[lang='sr-Latn']")).toHaveText(
+    "Džak je pored kuće.",
+  );
+  await expect(question.locator("[lang='sr-Cyrl']")).toHaveCount(0);
+  await answer.fill("Џак је поред куће.");
+  await page.getByRole("button", { name: "Завершить контрольную" }).click();
+  await expect(page.getByText("Правильно выполнено 1 из 2")).toBeVisible();
+  await page.getByText("Задание 1 · Проверьте ответ", { exact: true }).click();
+  await expect(
+    page.getByText("Đak čita kod kuće.", { exact: true }),
+  ).toHaveAttribute("lang", "sr-Latn");
+  const next = page.getByRole("link", { name: "Продолжить урок", exact: true });
+  await expect(next).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  await next.click();
+  await expect(
+    page.getByRole("heading", { name: "Две письменности", level: 1 }),
+  ).toBeVisible();
 });
 
 test("runs the final course test through B2 and reports results without advancing lessons", async ({
@@ -254,7 +332,10 @@ test("runs the final course test through B2 and reports results without advancin
   await expect(
     page.getByText(/Исторические памятники сербской письменности/),
   ).toBeVisible();
-  await page.getByRole("link", { name: "К программе курса" }).click();
+  await page
+    .locator(".completion")
+    .getByRole("link", { name: "К программе курса" })
+    .click();
   await expect(page.getByText("Пройдено уроков: 0 из 44")).toBeVisible();
 });
 
@@ -425,16 +506,26 @@ test("Mile offers another Serbian phrase with a hidden translation and respects 
 
   await page.getByRole("link", { name: "Настройки", exact: true }).click();
   await expect(mile).toHaveCount(0);
-  const script = page.locator("#setting-script");
-  await script.selectOption("both");
-  await expect(script).toHaveValue("both");
+  const scripts = page.getByRole("group", { name: "Сербская письменность" });
+  await expect(scripts.locator("[lang='sr-Latn']")).toHaveText([
+    "Zdravo!",
+    "Zdravo!",
+  ]);
+  await expect(scripts.locator("[lang='sr-Cyrl']")).toHaveText([
+    "Здраво!",
+    "Здраво!",
+  ]);
+  const bothScripts = scripts.getByRole("radio", { name: /Обе письменности/ });
+  await bothScripts.click();
+  await expect(bothScripts).toBeChecked();
   await page.getByRole("link", { name: "Главная", exact: true }).click();
   const bothLatin = await latin.textContent();
   const both = milePhrases.find(({ sr }) => sr.latin === bothLatin)!;
   await expect(cyrillic).toHaveText(both.sr.cyrillic);
   await page.getByRole("link", { name: "Настройки", exact: true }).click();
-  await script.selectOption("cyrillic");
-  await expect(script).toHaveValue("cyrillic");
+  const cyrillicScript = scripts.getByRole("radio", { name: /^Кириллица/ });
+  await cyrillicScript.click();
+  await expect(cyrillicScript).toBeChecked();
   await page.locator("#setting-locale").selectOption("en");
   await page.getByRole("link", { name: "Home", exact: true }).click();
   const english = page.getByRole("region", { name: "A phrase from Mile" });
@@ -784,9 +875,9 @@ test("exports, rejects invalid input, confirms reset and restores local data and
   await page.getByRole("link", { name: "Настройки", exact: true }).click();
   await page.getByLabel("Тема", { exact: true }).selectOption("dark");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page
-    .getByRole("combobox", { name: "Сербская письменность" })
-    .selectOption("both");
+  const bothScripts = page.getByRole("radio", { name: "Обе письменности" });
+  await bothScripts.click();
+  await expect(bothScripts).toBeChecked();
   await page.getByLabel("Язык интерфейса").selectOption("en");
   await expect(
     page.getByRole("heading", { name: "Settings", exact: true }),
@@ -954,6 +1045,21 @@ test("starts with history, teaches the full alphabet and repeats a forgotten let
   await expect(
     page.getByRole("heading", { name: "Сербский алфавит" }),
   ).toBeVisible();
+  const pronunciation = page.getByRole("region", {
+    name: "Как звучат сложные буквы",
+  });
+  await expect(pronunciation.locator("strong [lang='sr-Cyrl']")).toHaveText([
+    "Џ",
+    "Ђ",
+    "Ч",
+    "Ћ",
+    "Љ",
+    "Њ",
+  ]);
+  const clip = pronunciation.getByRole("link", { name: /ђак/i });
+  const audioUrl = new URL((await clip.getAttribute("href"))!);
+  expect(audioUrl.searchParams.get("sl")).toBe("sr");
+  expect(audioUrl.searchParams.get("text")).toBe("ђак");
   await next.click();
 
   const chart = page.getByRole("list", { name: "Пары букв алфавита" });

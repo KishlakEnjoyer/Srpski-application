@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { Backup, Locale, Serbian, Visual } from "@srpski/types";
+import type { Backup, Locale, Script, Serbian, Visual } from "@srpski/types";
 import { useLearning } from "../store";
 
 export function useData(): Backup {
@@ -13,11 +13,14 @@ export function useLocale(): Locale {
 export function SerbianText({
   value,
   className,
+  script: override,
 }: {
   value: Serbian;
   className?: string;
+  script?: Script;
 }) {
-  const { script } = useData().settings;
+  const { settings } = useData();
+  const script = override ?? settings.script;
   return (
     <span className={className}>
       {script !== "cyrillic" && <span lang="sr-Latn">{value.latin}</span>}

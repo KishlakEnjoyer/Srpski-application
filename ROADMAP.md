@@ -63,10 +63,15 @@
 - [x] Verify the catalog and the expanded wordmark and home greeting letter spacing at desktop and narrow phone widths.
 - [x] Audit the general course against the University of Novi Sad syllabus and CEFR descriptors. Expand it to 44 lessons, including 12 at B2 with comparable source texts, advanced forms and guided writing.
 - [x] Offer a voluntary two-question check after every general-course lesson and a 20-question final covering A0–B2. Record answers independently of lesson progression and show explanations and scores after submission.
+- [x] Teach the pronunciation of Ђ/Đ, Џ/Dž, Ћ/Ć, Ч/Č, Љ/Lj and Њ/Nj with paired examples and Serbian audio links. Keep the guide available after the alphabet lesson is completed.
+- [x] Revise 60 lesson-check questions across all 44 general-course lessons. Verify both directions of full-sentence transcription, answer review and progress from the previous alphabet lesson version.
+- [x] Make continuing the course the primary action on the results screen. Add tagged examples to each script choice in Settings and verify both flows at phone width.
 - [x] Introduce the beta in the README with desktop and mobile screenshots, a Russian learner guide, and local build instructions.
 - [x] Produce and inspect the Windows x64 NSIS installer. Add GitHub Actions for Windows packaging, first launch checks, a draft prerelease, and manual Pages deployment.
 - [x] Package the Apple Silicon beta as a release ZIP and verify the app bundle after extraction.
-- [ ] Run the installer smoke test on a Windows runner and publish the beta from a connected GitHub repository.
+- [x] Pass the unsigned Windows installer and first-launch smoke test on a GitHub-hosted Windows runner for `v0.1.0`.
+- [x] Add a local Windows release build with Authenticode and timestamp verification, and regenerate the installer checksum after signing.
+- [ ] Verify a publicly trusted signature on the installer, installed app, and uninstaller on a clean Windows machine, and publish the signed build.
 - [ ] Obtain human linguistic review before publishing the starter course. Confirm code and content licensing for distribution.
 
 ## Phase 4 — P1

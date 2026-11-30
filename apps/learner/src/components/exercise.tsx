@@ -10,6 +10,18 @@ import { ContentText, SerbianText, useData } from "./common";
 import { SerbianInput } from "./serbian-input";
 import { AudioSpeed, PronunciationButton } from "./pronunciation";
 
+export function ExercisePrompt({ exercise }: { exercise: Exercise }) {
+  const { prompt, question } = exercise;
+  if (question.type === "transliteration" && "latin" in prompt)
+    return (
+      <SerbianText
+        value={prompt}
+        script={question.script === "latin" ? "cyrillic" : "latin"}
+      />
+    );
+  return <ContentText value={prompt} />;
+}
+
 export function ExerciseView({
   exercise,
   feedback,
@@ -111,7 +123,7 @@ export function ExerciseView({
         </p>
       )}
       <h2>
-        <ContentText value={exercise.prompt} />
+        <ExercisePrompt exercise={exercise} />
       </h2>
       {clip && (
         <div className="exercise-audio">
